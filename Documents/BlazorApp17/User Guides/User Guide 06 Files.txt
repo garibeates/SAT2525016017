@@ -1,0 +1,5 @@
+﻿Kalıcı dosyalar
+
+Files/BlazorApp17A ve Files/BlazorApp17B altında App_Data, Languages, StaticFiles, Logs bulunur. InitData başlangıç şablonudur; mevcut dosyalar üzerine yazılmaz.
+
+Kabul kontrolü: işlemi yerel sistemde canlı doğrulayın.

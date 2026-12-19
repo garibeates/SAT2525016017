@@ -1,0 +1,30 @@
+﻿Database: BlazorApp17
+Captured: 2026-12-19 15:43:18
+
+01 Tables: 18 satir
+02 PKs: 18 satir
+03 Indexes: 19 satir
+04 FKs: 14 satir
+05 Triggers: 4 satir
+06 Uniques: 0 satir
+07 Views: 0 satir
+08 View_Indexes: 0 satir
+09 Types: 0 satir
+10 Procedures: 0 satir
+11 Functions: 0 satir
+12 Checks: 6 satir
+13 Defaults: 3 satir
+14 Identity_Columns: 13 satir
+15 Computed_Columns: 0 satir
+16 Sequences: 0 satir
+17 Synonyms: 0 satir
+18 Rules: 0 satir
+Volunteer count: 4
+VolunteerTeam count: 3
+Donor count: 2
+Campaign count: 3
+Donation count: 3
+Receipt count: 3
+Assignment count: 0
+Participation count: 0
+VolunteerProfile count: 3

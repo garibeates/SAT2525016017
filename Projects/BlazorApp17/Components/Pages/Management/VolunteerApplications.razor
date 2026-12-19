@@ -1,0 +1,32 @@
+@page "/volunteer-applications"
+@attribute [Authorize(Roles=GivingService.Coordination)]
+@attribute [NavMenuAuthorize("volunteer-applications")]
+@inject IDbContextFactory<XDbContext> Factory
+@inject GivingService Service
+@inject ModalService Modal
+<PageTitle>Gönüllü başvuruları</PageTitle>
+<h1 class="giving-title">Gönüllü başvuruları</h1>
+<p>Önce gönüllü kaydını oluşturun, ardından iletişim ve başvuru bilgilerini ekleyin. <AuthorizeView Roles="SystemAdmin"><a href="volunteers">Gönüllü kaydı</a></AuthorizeView></p>
+@if(message is not null){<div class="alert alert-info" role="status">@message</div>}
+<div class="giving-panel"><h2 class="h5">Başvuru bilgileri</h2>
+<EditForm Model="draft" OnValidSubmit="Save" @key="draft"><DataAnnotationsValidator/><ValidationSummary/>
+<div class="giving-form">
+<label>Gönüllü<InputSelect disabled="@(draft.Id!=0)" @bind-Value="draft.VolunteerId"><option value="0">Seçin</option>@foreach(var v in volunteers){<option value="@v.Id">@v.FirstName @v.LastName</option>}</InputSelect></label>
+<label>E-posta<InputText type="email" @bind-Value="draft.Email"/></label><label>Telefon<InputText @bind-Value="draft.Phone"/></label><label>Yetkinlik<InputText @bind-Value="draft.Skill"/></label>
+</div><button class="btn btn-primary mt-3" disabled="@busy">Kaydet</button> <button type="button" class="btn btn-outline-secondary mt-3" @onclick="New">Temizle</button>
+</EditForm></div>
+<div class="giving-panel"><label>Ret / karar notu <input class="form-control" maxlength="300" @bind="note" placeholder="Varsa gerekçe"/></label>
+<div class="table-responsive"><table class="table giving-table"><thead><tr><th>Gönüllü</th><th>E-posta</th><th>Yetkinlik</th><th>Durum</th><th>Geçiş</th></tr></thead><tbody>@foreach(var x in profiles){<tr>
+<td>@x.Volunteer?.FirstName @x.Volunteer?.LastName</td><td>@x.Email</td><td>@x.Skill</td><td>@Label(x.Status)</td><td><button class="btn btn-outline-secondary btn-sm" @onclick="()=>Edit(x)">Düzenle</button>
+@foreach(var next in GivingService.Next(x.Status)){<button class="btn btn-outline-success btn-sm m-1" disabled="@busy" @onclick="()=>Change(x,next)">@Label(next)</button>}</td>
+</tr>}</tbody></table></div></div>
+@code{
+private VolunteerProfile draft=new(); private List<Volunteer> volunteers=[];private List<VolunteerProfile> profiles=[];private string? message;private string note="";private bool busy;
+protected override Task OnInitializedAsync()=>Load();
+private async Task Load(){await using var db=await Factory.CreateDbContextAsync();volunteers=await db.Volunteers.AsNoTracking().ToListAsync();profiles=await db.VolunteerProfiles.AsNoTracking().Include(x=>x.Volunteer).ToListAsync();}
+private void New()=>draft=new();
+private void Edit(VolunteerProfile x)=>draft=new(){Id=x.Id,VolunteerId=x.VolunteerId,Email=x.Email,Phone=x.Phone,Skill=x.Skill,Status=x.Status};
+private static string Label(ApplicationStatus x)=>x switch {ApplicationStatus.Draft=>"Taslak",ApplicationStatus.Review=>"İncelemede",ApplicationStatus.Approved=>"Onaylandı",ApplicationStatus.Active=>"Aktif",ApplicationStatus.Completed=>"Tamamlandı",ApplicationStatus.Rejected=>"Reddedildi",ApplicationStatus.Suspended=>"Askıda",_=>"Arşiv"};
+private async Task Save(){if(busy)return;busy=true;try{await Service.SaveApplication(draft);message="Başvuru kaydedildi.";draft=new();await Load();}catch(InvalidOperationException e){message=e.Message;}catch{message="Başvuru kaydedilemedi.";}finally{busy=false;}}
+private async Task Change(VolunteerProfile x,ApplicationStatus next){if(busy)return;busy=true;try{if(!(await Modal.Show($"Başvuru {Label(next)} durumuna geçirilsin mi?",ModalType.Confirm,"Onay")).Confirmed)return;await Service.SetApplicationStatus(x.Id,next,note);message="Durum güncellendi.";note="";await Load();}catch(InvalidOperationException e){message=e.Message;}catch{message="İşlem başarısız.";}finally{busy=false;}}
+}

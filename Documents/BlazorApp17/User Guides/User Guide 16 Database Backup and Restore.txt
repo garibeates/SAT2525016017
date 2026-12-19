@@ -1,0 +1,2 @@
+Yönerge 16 — Docker SQL Server bakım
+Hedef BlazorApp17, konteyner mssql_1445, port 1445. Uygulamayı ve veritabanı sorgu pencerelerini kapatın. Proje kökünden Veritabani_Bakim.ps1 çalıştırın. Betik öğretmenin sırasını uygular: veri dosyası, log dosyası, FULL BACKUP, VERIFYONLY, indir, yükle, TestTable 1/2/3, onaylı RESTORE, CHECKDB, TestTable bulunamadı. Yedekler Backups/BlazorApp17 altına kaydedilir. Restore, yedekten sonraki değişikliklerin üzerine yazar. Bu nedenle sadece test veritabanında ve açık onayla çalıştırın.

@@ -1,0 +1,5 @@
+﻿"trigger_name","schema_name","parent_name","events","timing","is_enabled","created_datetime","modified_datetime"
+"TR_Donation_Logs","Giving","Donation","INSERT, UPDATE, DELETE","AFTER","True","19.12.2026 11:58:12","19.12.2026 11:58:12"
+"TR_Participation_Hours","Giving","Participation","INSERT, UPDATE","AFTER","True","19.12.2026 11:58:12","19.12.2026 11:58:12"
+"TR_Volunteer_Logs","Giving","Volunteer","INSERT, UPDATE, DELETE","AFTER","True","19.12.2026 11:58:12","19.12.2026 11:58:12"
+"TR_VolunteerTeam_Logs","Giving","VolunteerTeam","INSERT, UPDATE, DELETE","AFTER","True","19.12.2026 11:58:12","19.12.2026 11:58:12"

@@ -1,0 +1,5 @@
+Bütün komutlar proje klasöründe çalıştırılır.
+
+Adım-01
+
+dotnet add package QuestPDF

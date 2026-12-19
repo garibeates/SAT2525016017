@@ -1,0 +1,1 @@
+Öğretmenin XX_1_Insert_Data betiği BlazorApp00 ve School.Student/Department içindir; bu projede çalıştırılmaz. Kendi alan modeline uyarlanmış, veri silmeyen örnek kayıtlar DbScripts/BlazorApp17/XX_1_Insert_Demo_Data.sql dosyasındadır.

@@ -1,0 +1,7 @@
+﻿"schema_name","procedure_name","parameters","created_datetime","modified_datetime"
+"School","Sp_Get_Departments","@Pagination (nvarchar(max)), @Where (nvarchar(max))","27.11.2026 07:35:26","15.12.2026 20:00:19"
+"School","Sp_Get_Students","@Pagination (nvarchar(max)), @Where (nvarchar(max))","27.11.2026 07:35:35","15.12.2026 20:00:20"
+"School","Sp_Get_Students_Count_Chart","@Pagination (nvarchar(max)), @Where (nvarchar(max))","15.12.2026 20:00:20","15.12.2026 20:00:20"
+"School","Sp_Set_Departments","@Values (nvarchar(max))","27.11.2026 07:35:19","15.12.2026 20:00:19"
+"School","Sp_Set_Student_ImagePath","@Values (nvarchar(max))","15.12.2026 20:00:20","15.12.2026 20:00:20"
+"School","Sp_Set_Students","@Values (nvarchar(max))","27.11.2026 07:35:31","15.12.2026 20:00:20"

@@ -1,0 +1,2 @@
+Yönerge 14 — Grafikler
+Gönüllü ekip ve cinsiyet grafikleri Chart.js ve ScottPlot için ayrı sayfalardadır. Kampanya grafikleri mali yönetim menüsündeki ayrı sayfadadır; onaylı nakdi bağış toplamını TL olarak gösterir.

@@ -1,0 +1,13 @@
+@* Konum: Components/Routes.razor dosyasının başındaki direktifler. *@
+@using ApiServices
+@inject ApiSessionState ApiSession
+
+@* Konum: mevcut @code bloğuna eklenecek parametre. *@
+[Parameter] public string? ApiCookie { get; set; }
+
+@* Konum: mevcut OnInitialized metodunun yerine. Router ve diğer metotlar korunur. *@
+protected override void OnInitialized()
+{
+    ApiSession.CookieHeader = ApiCookie;
+    menu.Changed += OnAccessChanged;
+}

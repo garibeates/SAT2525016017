@@ -1,0 +1,2 @@
+Yönerge 13 — Raporlar
+Gönüllüler ekranında satırları seçin ve Raporu göster, PDF indir veya CSV indir düğmelerini kullanın. Mali döküm ekranında kampanya filtresiyle bağış raporu oluşturulur.

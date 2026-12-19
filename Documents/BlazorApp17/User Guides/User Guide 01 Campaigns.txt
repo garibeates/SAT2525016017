@@ -1,0 +1,5 @@
+﻿Kampanya yönetimi
+
+Kampanyalar menüsünde ad, hedef (TL), tarih aralığı ve aktiflik alanlarını gir; Kaydet. Düzenle ile değiştir, pasifleştirmek için Aktif kutusunu kaldır. Onaylı nakdi toplam sistem tarafından hesaplanır.
+
+Kabul kontrolü: işlemi yerel sistemde canlı doğrulayın.

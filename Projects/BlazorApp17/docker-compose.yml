@@ -1,0 +1,36 @@
+name: "blazorapp17"
+x-site: &site
+  image: "blazorapp17:local"
+  restart: unless-stopped
+  environment: &environment
+    ASPNETCORE_ENVIRONMENT: Production
+    ASPNETCORE_HTTP_PORTS: 8080
+    HttpsRedirection__Enabled: "false"
+    ExternalFileStorage__RootPath: Files
+    DataProtection__KeyPath: /app/Files/.keys
+    Api__BaseUrl: http://localhost:8080/
+services:
+  A:
+    <<: *site
+    container_name: blazorapp17-A
+    ports:
+      - "127.0.0.1:8017:8080"
+    volumes:
+      - ../../Files/BlazorApp17A:/app/Files
+    environment:
+      <<: *environment
+      Site__Name: "BlazorApp17-A"
+      Site__Suffix: ""
+      ConnectionStrings__DefaultConnection: "${BLAZOR17_A_CONNECTION:?Run Docker_Baslat.ps1}"
+  B:
+    <<: *site
+    container_name: blazorapp17-B
+    ports:
+      - "127.0.0.1:8018:8080"
+    volumes:
+      - ../../Files/BlazorApp17B:/app/Files
+    environment:
+      <<: *environment
+      Site__Name: "BlazorApp17-B"
+      Site__Suffix: "B"
+      ConnectionStrings__DefaultConnection: "${BLAZOR17_B_CONNECTION:?Run Docker_Baslat.ps1}"

@@ -1,0 +1,19 @@
+@page "/my-donations"
+@attribute [Authorize(Roles="Donor")]
+@attribute [NavMenuAuthorize("my-donations")]
+@using Microsoft.AspNetCore.Identity
+@using BlazorApp17.Data
+@inject UserManager<ApplicationUser> Users
+@inject AuthenticationStateProvider Authentication
+@inject UserAccessService Access
+@inject IDbContextFactory<XDbContext> Factory
+<PageTitle>Bağışlarım</PageTitle>
+<h1 class="giving-title">Bağışlarım</h1>
+<div class="giving-panel"><div class="table-responsive"><table class="table giving-table"><thead><tr><th>Makbuz No</th><th>Kampanya</th><th>Bağış</th><th>Durum</th></tr></thead><tbody>
+@foreach(var x in rows){<tr><td>@x.Receipt?.Number</td><td>@x.Campaign?.Name</td><td>@(x.Kind==DonationKind.Cash?$"{x.Amount:N2} TL":$"{x.Quantity:N2} {x.Unit}")</td><td>@(x.Status==DonationStatus.Pending?"Beklemede":x.Status==DonationStatus.Approved?"Onaylı":"İptal")</td></tr>}
+@if(rows.Count==0){<tr><td colspan="4">Hesabınızla eşleşen bağış kaydı bulunmadı.</td></tr>}
+</tbody></table></div></div>
+@code{
+private List<Donation> rows=[];
+protected override async Task OnInitializedAsync(){var state=await Authentication.GetAuthenticationStateAsync();var roles=await Access.GetRolesAsync(state.User);if(roles?.Contains("Donor")!=true)return;var user=await Users.GetUserAsync(state.User);if(string.IsNullOrWhiteSpace(user?.Email))return;var email=user.Email.Trim().ToLowerInvariant();await using var db=await Factory.CreateDbContextAsync();rows=await db.Donations.AsNoTracking().Include(x=>x.Receipt).Include(x=>x.Campaign).Where(x=>x.Donor!.Email==email).OrderByDescending(x=>x.Id).ToListAsync();}
+}

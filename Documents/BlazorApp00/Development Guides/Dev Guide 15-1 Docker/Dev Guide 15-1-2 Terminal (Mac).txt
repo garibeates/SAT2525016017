@@ -1,0 +1,9 @@
+Bütün komutlar proje klasöründe çalıştırılır.
+
+Adım-11
+
+docker build -t blazorapp00:local .
+
+Adım-12
+
+docker compose up -d --no-build

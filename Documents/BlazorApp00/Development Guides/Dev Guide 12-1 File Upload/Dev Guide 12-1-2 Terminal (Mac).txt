@@ -1,0 +1,6 @@
+Bütün komutlar proje klasöründe çalıştırılır.
+
+Adım-02
+
+dotnet add package SkiaSharp --version 3.119.0
+dotnet add package SkiaSharp.NativeAssets.Linux.NoDependencies --version 3.119.0

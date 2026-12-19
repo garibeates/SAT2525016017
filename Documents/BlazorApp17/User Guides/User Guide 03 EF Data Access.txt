@@ -1,0 +1,2 @@
+Yönerge 03 — Veri erişimi
+Saklı yordam yoktur. DbProvider, XDbContext ile EF Core LINQ sorguları, AsNoTracking, sayfalama, doğrulama ve transaction kullanır. Gönüllüler ve ekipler sayfalarında yeni, modal güncelleme, sil ve Kaydet işlemlerini gösterin.

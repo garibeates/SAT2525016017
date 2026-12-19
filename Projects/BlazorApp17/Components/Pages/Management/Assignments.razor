@@ -1,0 +1,29 @@
+@page "/assignments"
+@attribute [Authorize(Roles=GivingService.Coordination)]
+@attribute [NavMenuAuthorize("assignments")]
+@inject IDbContextFactory<XDbContext> Factory
+@inject GivingService Service
+<PageTitle>Görev ve katılım</PageTitle>
+<h1 class="giving-title">Gönüllü görev ve katılım</h1>
+@if(message is not null){<div class="alert alert-info" role="status">@message</div>}
+<div class="giving-panel"><h2 class="h5">Görev ata</h2>
+<EditForm Model="assignment" OnValidSubmit="SaveAssignment" @key="assignment"><DataAnnotationsValidator/><ValidationSummary/>
+<div class="giving-form">
+<label>Aktif gönüllü<InputSelect @bind-Value="assignment.VolunteerId"><option value="0">Seçin</option>@foreach(var v in volunteers){<option value="@v.VolunteerId">@v.Volunteer?.FirstName @v.Volunteer?.LastName – @v.Skill</option>}</InputSelect></label>
+<label>Kampanya<InputSelect @bind-Value="assignment.CampaignId"><option value="0">Seçin</option>@foreach(var c in campaigns){<option value="@c.Id">@c.Name</option>}</InputSelect></label>
+<label>Görev / rol<InputText @bind-Value="assignment.Duty"/></label><label>Görev tarihi<InputDate @bind-Value="assignment.DutyDate"/></label>
+</div><button class="btn btn-primary mt-3" disabled="@busy">Görevi kaydet</button></EditForm></div>
+<div class="giving-panel"><h2 class="h5">Katılım saati ekle</h2>
+<EditForm Model="hours" OnValidSubmit="SaveHours" @key="hours"><DataAnnotationsValidator/><ValidationSummary/><div class="giving-form">
+<label>Görev<InputSelect @bind-Value="hours.AssignmentId"><option value="0">Seçin</option>@foreach(var x in assignments.Where(x=>x.IsActive)){<option value="@x.Id">@x.Volunteer?.FirstName @x.Volunteer?.LastName – @x.Duty</option>}</InputSelect></label><label>Gün<InputDate @bind-Value="hours.Day"/></label><label>Saat<InputNumber @bind-Value="hours.Hours" step="0.25"/></label>
+</div><button class="btn btn-primary mt-3" disabled="@busy">Saati kaydet</button></EditForm></div>
+<div class="giving-panel"><h2 class="h5">Görev listesi</h2><div class="table-responsive"><table class="table giving-table"><thead><tr><th>Gönüllü</th><th>Kampanya</th><th>Görev</th><th>Tarih</th><th>Toplam saat</th></tr></thead><tbody>
+@foreach(var x in assignments){<tr><td>@x.Volunteer?.FirstName @x.Volunteer?.LastName</td><td>@x.Campaign?.Name</td><td>@x.Duty</td><td>@x.DutyDate.ToString("dd.MM.yyyy")</td><td>@totals.GetValueOrDefault(x.Id)</td></tr>}
+</tbody></table></div></div>
+@code{
+private Assignment assignment=new();private Participation hours=new();private List<Assignment> assignments=[];private List<VolunteerProfile> volunteers=[];private List<Campaign> campaigns=[];private Dictionary<int,decimal> totals=[];private bool busy;private string? message;
+protected override Task OnInitializedAsync()=>Load();
+private async Task Load(){await using var db=await Factory.CreateDbContextAsync();volunteers=await db.VolunteerProfiles.AsNoTracking().Include(x=>x.Volunteer).Where(x=>x.Status==ApplicationStatus.Active).ToListAsync();campaigns=await db.Campaigns.AsNoTracking().Where(x=>x.IsActive).ToListAsync();assignments=await db.Assignments.AsNoTracking().Include(x=>x.Volunteer).Include(x=>x.Campaign).OrderByDescending(x=>x.Id).ToListAsync();totals=await db.Participations.GroupBy(x=>x.AssignmentId).Select(g=>new{Id=g.Key,Sum=g.Sum(x=>x.Hours)}).ToDictionaryAsync(x=>x.Id,x=>x.Sum);}
+private async Task SaveAssignment(){if(busy)return;busy=true;try{await Service.AddAssignment(assignment);assignment=new();message="Görev atandı.";await Load();}catch(InvalidOperationException e){message=e.Message;}catch{message="Görev kaydedilemedi.";}finally{busy=false;}}
+private async Task SaveHours(){if(busy)return;busy=true;try{await Service.AddHours(hours);hours=new();message="Katılım saati kaydedildi.";await Load();}catch(InvalidOperationException e){message=e.Message;}catch{message="Katılım kaydedilemedi.";}finally{busy=false;}}
+}

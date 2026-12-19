@@ -1,0 +1,5 @@
+﻿Bağış ve görev iş akışı
+
+Bağışçı yönetiminden aktif bir bağışçı kaydet. Kampanya seç; nakdi bağışta pozitif TL, ayni bağışta pozitif birim miktarı gir. Sistem bekleyen kayıt ve benzersiz demo makbuz oluşturur. Onayla veya İptal ile durum değişir. Gönüllü başvurusu Taslak → İncelemede → Onaylandı → Aktif; ret/aslına dönüş, askı, tamamlama ve arşiv izinli geçişlerle yapılır. Aktif gönüllüye kampanya görevi ata; gün başına en fazla 24 saat katılım gir.
+
+Kabul kontrolü: işlemi yerel sistemde canlı doğrulayın.

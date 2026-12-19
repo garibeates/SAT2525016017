@@ -1,0 +1,32 @@
+@* Konum: Components/App.razor dosyasının başına eklenecek using ve inject direktifleri. *@
+@using Microsoft.AspNetCore.Authentication.Cookies
+@using Microsoft.AspNetCore.Identity
+@using Microsoft.Extensions.Options
+@inject IOptionsMonitor<CookieAuthenticationOptions> CookieOptions
+
+@* Konum: body içindeki mevcut Routes bileşeninin yerine. *@
+<Routes ApiCookie="@ApiCookie" @rendermode="RenderModeForPage" />
+
+@* Konum: mevcut @code bloğunun yerine. Html etiketi, dil ayarları ve scriptler korunur. *@
+@code {
+    [CascadingParameter]
+    private HttpContext HttpContext { get; set; } = default!;
+
+    // Çerez yalnızca ilk HTTP isteğinde okunur; etkileşimli oturuma başlangıç verisi olur.
+    private string? ApiCookie
+    {
+        get
+        {
+            if (HttpContext.User.Identity?.IsAuthenticated != true) return null;
+            var options = CookieOptions.Get(IdentityConstants.ApplicationScheme);
+            var name = options.Cookie.Name;
+            if (string.IsNullOrEmpty(name)) return null;
+            var value = options.CookieManager.GetRequestCookie(HttpContext, name);
+            return string.IsNullOrEmpty(value) ? null : $"{name}={value}";
+        }
+    }
+
+    private IComponentRenderMode? RenderModeForPage => HttpContext.Request.Path.StartsWithSegments("/Account")
+        ? null
+        : InteractiveServer;
+}

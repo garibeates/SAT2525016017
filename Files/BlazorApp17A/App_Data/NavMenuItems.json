@@ -1,0 +1,332 @@
+[
+  {
+    "id": 1,
+    "group": "",
+    "text": "Home",
+    "url": "",
+    "icon": "🏠",
+    "color": "#d7d7d7",
+    "order": 0,
+    "showInMenu": true,
+    "allowAnonymous": true,
+    "roles": []
+  },
+  {
+    "id": 17,
+    "group": "Admin",
+    "text": "NavMenu",
+    "url": "manage/nav-menu-items",
+    "icon": "⚙️",
+    "color": "#ea868f",
+    "order": 11,
+    "showInMenu": true,
+    "allowAnonymous": false,
+    "roles": [
+      "SystemAdmin"
+    ]
+  },
+  {
+    "id": 18,
+    "group": "Admin",
+    "text": "UsersAndRoles",
+    "url": "manage/users",
+    "icon": "👤",
+    "color": "#ea868f",
+    "order": 12,
+    "showInMenu": true,
+    "allowAnonymous": false,
+    "roles": [
+      "SystemAdmin"
+    ]
+  },
+  {
+    "id": 8,
+    "group": "Logs",
+    "text": "FileLogs",
+    "url": "logs_file",
+    "icon": "📄",
+    "color": "#ffda6a",
+    "order": 21,
+    "showInMenu": true,
+    "allowAnonymous": false,
+    "roles": [
+      "SystemAdmin"
+    ]
+  },
+  {
+    "id": 9,
+    "group": "Logs",
+    "text": "DatabaseLogs",
+    "url": "logs_db",
+    "icon": "📄",
+    "color": "#ffda6a",
+    "order": 22,
+    "showInMenu": true,
+    "allowAnonymous": false,
+    "roles": [
+      "SystemAdmin"
+    ]
+  },
+  {
+    "id": 10,
+    "group": "Logs",
+    "text": "TriggerLogs",
+    "url": "logs_trigger",
+    "icon": "📄",
+    "color": "#ffda6a",
+    "order": 23,
+    "showInMenu": true,
+    "allowAnonymous": false,
+    "roles": [
+      "SystemAdmin"
+    ]
+  },
+  {
+    "id": 4,
+    "group": "Gönüllü yönetimi",
+    "text": "Ekipler",
+    "url": "volunteerteams",
+    "icon": "📚",
+    "color": "#6edff6",
+    "order": 28,
+    "showInMenu": true,
+    "allowAnonymous": false,
+    "roles": [
+      "SystemAdmin"
+    ]
+  },
+  {
+    "id": 7,
+    "group": "Gönüllü yönetimi",
+    "text": "Gönüllüler",
+    "url": "volunteers",
+    "icon": "👥",
+    "color": "#6edff6",
+    "order": 27,
+    "showInMenu": true,
+    "allowAnonymous": false,
+    "roles": [
+      "SystemAdmin"
+    ]
+  },
+  {
+    "id": 11,
+    "group": "Examples",
+    "text": "Counter",
+    "url": "counter",
+    "icon": "➕",
+    "color": "#d7d7d7",
+    "order": 130,
+    "showInMenu": false,
+    "allowAnonymous": true,
+    "roles": []
+  },
+  {
+    "id": 12,
+    "group": "Examples",
+    "text": "Weather",
+    "url": "weather",
+    "icon": "☀️",
+    "color": "#d7d7d7",
+    "order": 140,
+    "showInMenu": false,
+    "allowAnonymous": true,
+    "roles": []
+  },
+  {
+    "id": 13,
+    "group": "Examples",
+    "text": "AuthRequired",
+    "url": "auth",
+    "icon": "🔒",
+    "color": "#d7d7d7",
+    "order": 150,
+    "showInMenu": false,
+    "allowAnonymous": false,
+    "roles": [
+      "SystemAdmin"
+    ]
+  },
+  {
+    "id": 20,
+    "group": "Admin",
+    "text": "LanguageFiles",
+    "url": "manage/languages",
+    "icon": "🌐",
+    "color": "#ea868f",
+    "order": 13,
+    "showInMenu": true,
+    "allowAnonymous": false,
+    "roles": [
+      "SystemAdmin"
+    ]
+  },
+  {
+    "id": 23,
+    "group": "Grafikler",
+    "text": "Grafikler (Chart.js)",
+    "url": "volunteers-charts-js",
+    "icon": "📊",
+    "color": "#d7d7d7",
+    "order": 70,
+    "showInMenu": true,
+    "allowAnonymous": false,
+    "roles": [
+      "SystemAdmin"
+    ]
+  },
+  {
+    "id": 24,
+    "group": "Grafikler",
+    "text": "Grafikler (ScottPlot)",
+    "url": "volunteers-charts-scottplot",
+    "icon": "📊",
+    "color": "#d7d7d7",
+    "order": 71,
+    "showInMenu": true,
+    "allowAnonymous": false,
+    "roles": [
+      "SystemAdmin"
+    ]
+  },
+  {
+    "id": 100,
+    "group": "Koordinasyon",
+    "text": "Kampanyalar",
+    "url": "campaigns",
+    "icon": "•",
+    "color": "#a7f3d0",
+    "order": 1,
+    "showInMenu": true,
+    "allowAnonymous": false,
+    "roles": [
+      "SystemAdmin",
+      "Admin",
+      "Coordinator"
+    ]
+  },
+  {
+    "id": 101,
+    "group": "Bağış yönetimi",
+    "text": "Bağışçılar",
+    "url": "donors",
+    "icon": "•",
+    "color": "#a7f3d0",
+    "order": 2,
+    "showInMenu": true,
+    "allowAnonymous": false,
+    "roles": [
+      "SystemAdmin",
+      "Admin",
+      "DonationOfficer"
+    ]
+  },
+  {
+    "id": 102,
+    "group": "Bağış yönetimi",
+    "text": "Bağış kayıtları",
+    "url": "donations",
+    "icon": "•",
+    "color": "#a7f3d0",
+    "order": 3,
+    "showInMenu": true,
+    "allowAnonymous": false,
+    "roles": [
+      "SystemAdmin",
+      "Admin",
+      "DonationOfficer"
+    ]
+  },
+  {
+    "id": 103,
+    "group": "Koordinasyon",
+    "text": "Görev ve katılım",
+    "url": "assignments",
+    "icon": "•",
+    "color": "#a7f3d0",
+    "order": 4,
+    "showInMenu": true,
+    "allowAnonymous": false,
+    "roles": [
+      "SystemAdmin",
+      "Admin",
+      "Coordinator"
+    ]
+  },
+  {
+    "id": 104,
+    "group": "Koordinasyon",
+    "text": "Gönüllü başvuruları",
+    "url": "volunteer-applications",
+    "icon": "•",
+    "color": "#a7f3d0",
+    "order": 5,
+    "showInMenu": true,
+    "allowAnonymous": false,
+    "roles": [
+      "SystemAdmin",
+      "Admin",
+      "Coordinator"
+    ]
+  },
+  {
+    "id": 105,
+    "group": "Bağış yönetimi",
+    "text": "Mali döküm",
+    "url": "financial-reports",
+    "icon": "•",
+    "color": "#a7f3d0",
+    "order": 6,
+    "showInMenu": true,
+    "allowAnonymous": false,
+    "roles": [
+      "SystemAdmin",
+      "Admin",
+      "DonationOfficer"
+    ]
+  },
+  {
+    "id": 120,
+    "group": "Hesabım",
+    "text": "Başvurum",
+    "url": "my-application",
+    "icon": "•",
+    "color": "#a7f3d0",
+    "order": 120,
+    "showInMenu": true,
+    "allowAnonymous": false,
+    "roles": [
+      "Volunteer"
+    ]
+  },
+  {
+    "id": 121,
+    "group": "Hesabım",
+    "text": "Bağışlarım",
+    "url": "my-donations",
+    "icon": "•",
+    "color": "#a7f3d0",
+    "order": 121,
+    "showInMenu": true,
+    "allowAnonymous": false,
+    "roles": [
+      "Donor"
+    ]
+  },
+  {
+    "id": 130,
+    "group": "Grafikler",
+    "text": "Kampanya grafikleri",
+    "url": "campaign-charts",
+    "icon": "📊",
+    "color": "#a7f3d0",
+    "order": 69,
+    "showInMenu": true,
+    "allowAnonymous": false,
+    "roles": [
+      "SystemAdmin",
+      "Admin",
+      "DonationOfficer"
+    ]
+  }
+]

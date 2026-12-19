@@ -1,0 +1,3 @@
+// Konum: IsManagementUrl ifadesindeki korunan adreslerin sonuna ekle.
+// Önceki satırın noktalı virgülünden önce:
+or "students-api"

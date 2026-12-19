@@ -1,0 +1,5 @@
+﻿Modallar
+
+Gönüllü Modalleri ekranı, başvuru durum değişimleri ve bağış onay/iptal işlemlerinde onay penceresini dene. İptal ile veri değişmemelidir.
+
+Kabul kontrolü: işlemi yerel sistemde canlı doğrulayın.

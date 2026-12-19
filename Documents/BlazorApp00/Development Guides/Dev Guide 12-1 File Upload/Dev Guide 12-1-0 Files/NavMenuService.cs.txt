@@ -1,0 +1,2 @@
+// Konum: IsManagementUrl ifadesindeki korunan adreslerin sonuna ekle.
+or "students-upload"

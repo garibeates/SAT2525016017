@@ -1,0 +1,6 @@
+@* Konum: NavMenu.razor dosyasındaki inject direktiflerinin yanına. *@
+@inject IConfiguration Configuration
+@inject Microsoft.AspNetCore.Hosting.IWebHostEnvironment Environment
+
+@* Konum: navbar-brand sınıflı bağlantının yerine. *@
+<a class="navbar-brand" href="">@(Configuration["Site:Name"] ?? Environment.ApplicationName)</a>

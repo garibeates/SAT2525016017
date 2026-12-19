@@ -1,0 +1,12 @@
+{
+  "id": 23,
+  "group": "Students",
+  "text": "Students Charts (JS)",
+  "url": "students-charts-js",
+  "icon": "📊",
+  "color": "#d7d7d7",
+  "order": 56,
+  "showInMenu": true,
+  "allowAnonymous": false,
+  "roles": []
+}

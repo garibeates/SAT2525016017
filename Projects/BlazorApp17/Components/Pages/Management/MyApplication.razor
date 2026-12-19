@@ -1,0 +1,20 @@
+@page "/my-application"
+@attribute [Authorize(Roles="Volunteer")]
+@attribute [NavMenuAuthorize("my-application")]
+@using Microsoft.AspNetCore.Identity
+@using BlazorApp17.Data
+@inject UserManager<ApplicationUser> Users
+@inject AuthenticationStateProvider Authentication
+@inject UserAccessService Access
+@inject IDbContextFactory<XDbContext> Factory
+<PageTitle>Başvurum</PageTitle>
+<h1 class="giving-title">Başvurum</h1>
+<div class="giving-panel">
+@if(profile is null){<p>Hesabınızla eşleşen gönüllü başvurusu bulunamadı. Koordinatörle iletişim kurun.</p>}
+else{<p><strong>Ad:</strong> @profile.Volunteer?.FirstName @profile.Volunteer?.LastName</p><p><strong>Yetkinlik:</strong> @profile.Skill</p><p><strong>Durum:</strong> @Label(profile.Status)</p><p>@profile.DecisionNote</p>}
+</div>
+@code{
+private VolunteerProfile? profile;
+protected override async Task OnInitializedAsync(){var state=await Authentication.GetAuthenticationStateAsync();var roles=await Access.GetRolesAsync(state.User);if(roles?.Contains("Volunteer")!=true)return;var user=await Users.GetUserAsync(state.User);if(string.IsNullOrWhiteSpace(user?.Email))return;var email=user.Email.Trim().ToLowerInvariant();await using var db=await Factory.CreateDbContextAsync();profile=await db.VolunteerProfiles.AsNoTracking().Include(x=>x.Volunteer).SingleOrDefaultAsync(x=>x.Email==email);}
+private static string Label(ApplicationStatus x)=>x switch {ApplicationStatus.Draft=>"Taslak",ApplicationStatus.Review=>"İncelemede",ApplicationStatus.Approved=>"Onaylandı",ApplicationStatus.Active=>"Aktif",ApplicationStatus.Completed=>"Tamamlandı",ApplicationStatus.Rejected=>"Reddedildi",ApplicationStatus.Suspended=>"Askıda",_=>"Arşiv"};
+}

@@ -1,0 +1,5 @@
+﻿Timestamp,Level,Category,Operation,Message
+"2026-12-02T12:36:09.9359490Z","Information","Departments_Logs","List","Bölümler listelendi. Sayfa: 1, toplam: 13."
+"2026-12-02T12:36:36.6481387Z","Information","Departments_Logs","List","Bölümler listelendi. Sayfa: 1, toplam: 13."
+"2026-12-02T12:44:24.6436701Z","Information","Departments_Logs","List","Bölümler listelendi. Sayfa: 1, toplam: 13."
+"2026-12-02T12:45:04.2185404Z","Information","Departments_Logs","List","Bölümler listelendi. Sayfa: 1, toplam: 13."

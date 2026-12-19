@@ -1,0 +1,41 @@
+SAT2525016017 – Garibe Ateş
+BlazorApp00 (mevcut proje: BlazorApp) – 17.12.2026
+
+ÖNCEKİ YEREL KONTROLLER
+[x] .NET 8 yerel derlemesi ve başlatma
+[x] Yönetici hesabıyla giriş (önceki kontrol)
+[x] API listeleme (önceki kontrolde 284 öğrenci)
+[x] Resim yükleme ve PDF indirme (önceki kontrol)
+[x] ChartJS ve ScottPlot ekranlarının açılması (önceki kontrol)
+[x] Çeviri işlevi (önceki kontrol)
+Bu işaretler eski yerel kontrol sonuçlarıdır. Her senaryo Docker güncellemesinden sonra yeniden denenmelidir.
+
+GÜNCEL PAKET
+[x] Dev Guide 15-1 Docker dosyaları ve kod ekleri hazırlandı
+[x] User Guides 00–14 yerelleştirildi (yerel 5183 portuna uyarlama)
+[x] Sonuç raporu ve sunu hazırlandı
+[x] XX_0_DB_Objects.sql mevcut veritabanı adına uyarlandı
+[x] Güvenli B veritabanı kopyalama betiği hazırlandı
+[ ] Yerel kurulum sonrası derleme
+[ ] A ve B HTTP açılışı (8001/8002)
+[ ] A ve B yönetici girişi, bölüm ve öğrenci listeleri
+[ ] A'da oluşturulan deneme kaydının B'de görünmemesi
+[ ] Her yayında App_Data, Languages, Logs, StaticFiles kontrolü
+[ ] EF CRUD, filtre, sıralama, sayfalama, doğrulama
+[ ] DB satır seçimi, satır içi işlem, toplu kaydetme, iptal
+[ ] Modal alert, confirm, prompt, form
+[ ] File, DB, Trigger logları
+[ ] SystemAdmin/Admin/User/anonim erişimi; kullanıcılar sa/a/u
+[ ] Menü ve izin yönetimi
+[ ] RESX ve JSON dil seçiminin ayrı ayrı denenmesi
+[ ] JSON dil dosyalarının yönetimi
+[ ] API oturum, CRUD
+[ ] Normal/API yükleme, gösterme, kaldırma
+[ ] PDF önizleme, PDF/CSV indirme
+[ ] ChartJS sütun, çizgi, pasta
+[ ] ScottPlot sütun, çizgi, pasta
+[ ] Veritabanı nesne dökümü ve şema diyagramları için canlı kanıt
+[ ] Git status/pull/add/commit/push ve GitHub içeriği
+[ ] BlazorApp17 bağımsız öğrenci projesi (bu paket yalnızca örnek projeyi günceller)
+
+NOT: Öğretmenin asıl kontrol listesi Documents/BlazorApp00/kontrol_listesi.pdf dosyasında korunur.

@@ -1,0 +1,5 @@
+﻿RESX ve JSON yerelleştirme
+
+Üst alandaki iki dil seçiciyi ayrı ayrı dene. Ana Sayfa dil örneklerini aç; JSON LanguageFiles üzerinden dosya düzenle. Çekirdek iş formu etiketleri Türkçedir; menü ve örnek kaynaklar iki yöntemle çevrilir.
+
+Kabul kontrolü: işlemi yerel sistemde canlı doğrulayın.

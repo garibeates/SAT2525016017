@@ -1,0 +1,2 @@
+// Konum: builder.Build çağrısından önceki servis kayıtları.
+builder.Services.AddSingleton<Charts.ScottPlotChartService>();

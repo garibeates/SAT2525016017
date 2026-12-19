@@ -1,0 +1,30 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <UserSecretsId>blazorapp17-35ddcf2d-9c40-4bab-8d1c-c14cddc4c775</UserSecretsId>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.AspNetCore.Diagnostics.EntityFrameworkCore" Version="8.0.32" />
+    <PackageReference Include="Microsoft.AspNetCore.Identity.EntityFrameworkCore" Version="8.0.32" />
+    <PackageReference Include="Microsoft.EntityFrameworkCore.SqlServer" Version="8.0.32" />
+    <PackageReference Include="Microsoft.EntityFrameworkCore.Tools" Version="8.0.32" />
+    <PackageReference Include="QuestPDF" Version="2026.9.2" />
+  </ItemGroup>
+<ItemGroup>
+  <Content Update="InitData/**/*.json" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+</ItemGroup>
+<ItemGroup>
+  <EmbeddedResource Update="Core/Resources/ResourceX*.resx">
+    <DependentUpon>ResourceX.cs</DependentUpon>
+  </EmbeddedResource>
+</ItemGroup>
+<ItemGroup>
+<PackageReference Include="SkiaSharp" Version="3.119.0" />
+<PackageReference Include="SkiaSharp.NativeAssets.Linux.NoDependencies" Version="3.119.0" />
+<PackageReference Include="ScottPlot" Version="5.1.59" />
+</ItemGroup>
+</Project>

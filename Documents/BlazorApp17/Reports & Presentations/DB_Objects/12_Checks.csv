@@ -1,0 +1,7 @@
+﻿"constraint_name","schema_name","table_name","column_name","check_definition","is_enabled","is_trusted","created_datetime","modified_datetime"
+"CK_Campaign_Dates","Giving","Campaign","","([EndDate]>=[StartDate])","True","True","19.12.2026 11:58:11","19.12.2026 11:58:11"
+"CK_Campaign_Target","Giving","Campaign","Target","([Target]>=(0))","True","True","19.12.2026 11:58:11","19.12.2026 11:58:11"
+"CK_Donation_Status","Giving","Donation","Status","([Status]=(2) OR [Status]=(1) OR [Status]=(0))","True","True","19.12.2026 11:58:11","19.12.2026 11:58:11"
+"CK_Donation_Value","Giving","Donation","","([Kind]=(0) AND [Amount]>(0) AND [Quantity]=(0) OR [Kind]=(1) AND [Amount]=(0) AND [Quantity]>(0) AND len([Unit])>(0) AND [Unit] IS NOT NULL)","True","True","19.12.2026 11:58:11","19.12.2026 11:58:11"
+"CK_Participation_Hours","Giving","Participation","Hours","([Hours]>(0) AND [Hours]<=(24))","True","True","19.12.2026 11:58:11","19.12.2026 11:58:11"
+"CK_Profile_Status","Giving","VolunteerProfile","Status","([Status]>=(0) AND [Status]<=(7))","True","True","19.12.2026 11:58:11","19.12.2026 11:58:11"

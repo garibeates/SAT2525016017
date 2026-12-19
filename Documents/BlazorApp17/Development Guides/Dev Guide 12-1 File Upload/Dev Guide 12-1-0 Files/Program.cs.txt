@@ -1,0 +1,6 @@
+// Konum: builder.Build() çağrısından önceki servis kayıtları.
+// OperationAuthorization, 11-1 API Services yönergesinde kaydedildi; tekrar kaydetme.
+// Dosya yükleme: ortak depolama, aktarım ve tabloya özel resim alanı eşleştirmesi
+builder.Services.AddSingleton<FileStorage.FileUploadStore>();
+builder.Services.AddScoped<FileStorage.UploadFileService>();
+builder.Services.AddScoped<FileStorage.StudentImageService>();

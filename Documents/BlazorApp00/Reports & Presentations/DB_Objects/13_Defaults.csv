@@ -1,0 +1,4 @@
+﻿"constraint_name","schema_name","table_name","column_name","default_definition","created_datetime","modified_datetime"
+"DF__Logs__Timestamp__73BA3083","dbo","Logs","Timestamp","(sysutcdatetime())","27.11.2026 07:35:40","27.11.2026 07:35:40"
+"DF__Logs_Trig__Times__76969D2E","dbo","Logs_Trigger","Timestamp","(sysutcdatetime())","27.11.2026 07:35:40","27.11.2026 07:35:40"
+"DF__Student__Gender__60A75C0F","School","Student","Gender","(CONVERT([tinyint],(0)))","16.10.2026 07:35:05","16.10.2026 07:35:05"

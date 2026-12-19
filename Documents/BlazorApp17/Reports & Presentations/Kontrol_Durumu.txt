@@ -1,0 +1,29 @@
+﻿BlazorApp17 — Gönüllü ve Bağış Yönetim Sistemi
+Garibe Ateş — 2525016017 — 19.12.2026
+
+[x] Yerel .NET derleme ve veritabanı migration; uygulama açılışı
+[x] Yönetici girişi
+[x] Saklı yordam kullanmadan EF; tek gönüllü ana ekranı
+[x] Gönüllü modal kayıt ve normal resim yükleme (kullanıcı onayı)
+[x] RESX/JSON dil seçimi; API listeleme (kullanıcı onayı)
+[x] Rapor önizleme ve Chart.js/ScottPlot (kullanıcı onayı)
+[x] Docker imajı ve A/B HTTP açılış kontrolü; ayrı DB ve dosya ayarları
+[x] Data ve Log SHRINK
+[x] FULL BACKUP / VERIFYONLY / yerel .bak
+[x] TestTable ile RESTORE; test tablosu yok, ONLINE / MULTI_USER
+[x] SQL DB_Objects katalog çıktısı: 18 tablo, 14 FK, 4 trigger, 0 saklı yordam
+[x] Gerçek sonuç raporu ve 24 slaytlık sunu (bu paket)
+[ ] A/B veri ayrımı: B deneme kaydının A'da görünmediğini netleştir; yeniden başlatma sonrası dosya kalıcılığı
+[ ] Kampanya ve bağışçı kayıt işlemleri; makbuz, bağış onay/iptal ve tutar doğrulaması
+[x] Görev atama ve 1 saat katılım kaydı (19.12.2026 akşamı; kullanıcı onayı)
+[ ] Gönüllü başvurusu onay/ret
+[x] FileLogs, DatabaseLogs, TriggerLogs ekranlarının açılması
+[ ] Log kayıt üretimi ve doğruluğu
+[ ] API ile resim yükleme ve kaldırma, PDF / CSV indirme
+[ ] Farklı roller ve anonim URL/API erişimi
+[ ] GitHub gönderimi
+
+Not: [x] yalnızca gözlenen veya kullanıcının doğruladığı sonuçları gösterir.
+DB dökümü 19.12.2026 15:43:18: Volunteer 4, VolunteerTeam 3, Donor 2, Campaign 3,
+Donation 3, Receipt 3, Assignment 0, Participation 0, VolunteerProfile 3.
+Not: SQL dökümü son görev/katılım testinden önce alındı; yeni sayım yapılmadı.

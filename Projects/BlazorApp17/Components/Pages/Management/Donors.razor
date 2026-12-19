@@ -1,0 +1,31 @@
+@page "/donors"
+@attribute [Authorize(Roles=GivingService.Finance)]
+@attribute [NavMenuAuthorize("donors")]
+@inject IDbContextFactory<XDbContext> Factory
+@inject GivingService Service
+<PageTitle>Bağışçılar</PageTitle>
+<h1 class="giving-title">Bağışçılar</h1>
+@if(message is not null){<div role="status" class="alert alert-info">@message</div>}
+<div class="giving-panel">
+    <h2 class="h5">@(draft.Id==0?"Yeni bağışçı":"Bağışçıyı düzenle")</h2>
+    <EditForm Model="draft" OnValidSubmit="Save" @key="draft"><DataAnnotationsValidator/><ValidationSummary/>
+        <div class="giving-form"><label>Ad soyad / kurum<InputText @bind-Value="draft.Name"/></label><label>E-posta<InputText type="email" @bind-Value="draft.Email"/></label><label>Telefon<InputText @bind-Value="draft.Phone"/></label><label>Aktif<InputCheckbox style="width:1rem" @bind-Value="draft.IsActive"/></label></div>
+        <div class="mt-3"><button class="btn btn-primary" disabled="@busy">Kaydet</button> <button class="btn btn-outline-secondary" type="button" @onclick="New">Temizle</button></div>
+    </EditForm>
+</div>
+<div class="giving-panel">
+    <input class="form-control mb-3" aria-label="Bağışçı adı" placeholder="Ad veya e-posta ara" @bind="filter" @bind:event="oninput"/>
+    <div class="table-responsive"><table class="table giving-table"><thead><tr><th>No</th><th>Ad / Kurum</th><th>E-posta</th><th>Telefon</th><th>Durum</th><th></th></tr></thead><tbody>
+    @foreach(var row in rows.Where(x=>x.Name.Contains(filter,StringComparison.OrdinalIgnoreCase)||x.Email.Contains(filter,StringComparison.OrdinalIgnoreCase))){
+        <tr><td>@row.Id</td><td>@row.Name</td><td>@row.Email</td><td>@row.Phone</td><td>@(row.IsActive?"Aktif":"Pasif")</td><td><button class="btn btn-sm btn-outline-success" @onclick="()=>Edit(row)">Düzenle</button></td></tr>
+    }
+    </tbody></table></div>
+</div>
+@code{
+    private Donor draft=new();private List<Donor> rows=[];private string filter="";private bool busy;private string? message;
+    protected override Task OnInitializedAsync()=>Load();
+    private async Task Load(){await using var db=await Factory.CreateDbContextAsync();rows=await db.Donors.AsNoTracking().OrderBy(x=>x.Name).ToListAsync();}
+    private void New()=>draft=new();
+    private void Edit(Donor x)=>draft=new(){Id=x.Id,Name=x.Name,Email=x.Email,Phone=x.Phone,IsActive=x.IsActive};
+    private async Task Save(){if(busy)return;busy=true;try{await Service.SaveDonor(draft);message="Bağışçı kaydedildi.";New();await Load();}catch(InvalidOperationException ex){message=ex.Message;}catch{message="Kayıt yapılamadı. Alanları veya e-postayı kontrol edin.";}finally{busy=false;}}
+}

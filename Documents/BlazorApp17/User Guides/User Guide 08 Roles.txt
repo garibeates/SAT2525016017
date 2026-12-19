@@ -1,0 +1,5 @@
+﻿Kullanıcı rolleri
+
+UsersAndRoles bölümünde hesap ve roller bulunur. SystemAdmin tüm yönetim ekranları, Coordinator kampanya/görev/başvuru işlemleri, DonationOfficer mali işlemler, Volunteer ve Donor kendi e-postalarıyla eşleşen kayıtları görüntüler. Admin iş ekranlarını kullanır. Kayıtlı kullanıcıyı e-posta doğrulaması tamamlanmadan girişte kullanma.
+
+Kabul kontrolü: işlemi yerel sistemde canlı doğrulayın.

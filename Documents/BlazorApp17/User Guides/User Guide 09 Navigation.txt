@@ -1,0 +1,5 @@
+﻿Menü ve erişim
+
+NavMenu yönetiminden menü ve rol eşlemesi düzenlenebilir. İş ekranlarında sabit rol kontrolü de vardır. Yetkisiz kullanıcıyla doğrudan URL deneyerek erişim reddini doğrula.
+
+Kabul kontrolü: işlemi yerel sistemde canlı doğrulayın.

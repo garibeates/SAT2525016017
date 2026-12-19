@@ -1,0 +1,6 @@
+{
+  "Site": {
+    "Name": "BlazorApp00-A",
+    "Suffix": ""
+  }
+}

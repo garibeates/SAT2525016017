@@ -1,0 +1,12 @@
+{
+  "id": 25,
+  "group": "Students",
+  "text": "Students Reports",
+  "url": "students-reports",
+  "icon": "📄",
+  "color": "#d7d7d7",
+  "order": 55,
+  "showInMenu": true,
+  "allowAnonymous": false,
+  "roles": []
+}

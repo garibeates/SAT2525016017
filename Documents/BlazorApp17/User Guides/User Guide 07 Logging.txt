@@ -1,0 +1,5 @@
+﻿İşlem kayıtları
+
+Yönetici olarak FileLogs, DatabaseLogs, TriggerLogs menülerini aç. Bir gönüllü veya bağış işlemi yap; yenile ve uygun kayıtları incele. Loglar kişisel bilgi içerebilir, gerçek veri kullanma.
+
+Kabul kontrolü: işlemi yerel sistemde canlı doğrulayın.

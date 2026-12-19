@@ -1,0 +1,22 @@
+BLAZORAPP17 — UYARLAMA HARİTASI
+Öğrenci: Garibe Ateş / 2525016017
+Öğretmenin orijinal yönergeleri değiştirilmeden bu klasöre referans olarak kopyalandı. Aşağıdaki yol/adları kendi proje için kullanın.
+01-1 Projects/BlazorApp17; .NET 8, ayrı user-secrets, BlazorApp17 DB, 5217 HTTP, 7217 HTTPS.
+02-1 XDbContext, GivingDomain, VolunteerTeam, Volunteer, Donor, Campaign, Donation, Receipt, VolunteerProfile, Assignment ve Participation.
+03-1 Models/DbProviders/DbProvider.cs: EF Core ile LINQ, filtre, sayfalama, ekleme/güncelleme/silme; transaction ve doğrulama. Saklı yordam yoktur.
+04-1 Components/XComponents ortak bileşenler, gönüllü ve ekip sayfaları.
+05-1 ModalService; gönüllü modal, onay ve iptal.
+06-1 Files/BlazorApp17A/B; InitData.
+07-1 FileLogger, DbLogger, Logs_Trigger; 07_1 ve 07_2 SQL.
+08-1 ASP.NET Identity, yönetici, Admin, Coordinator, DonationOfficer, Volunteer, Donor rolleri.
+09-1 NavMenuItems.json, menü yönetimi, rol koşulları ve API yetkisi.
+10-1 Core/Resources RESX; ana sayfa örneği ve dil seçici.
+10-2 InitData/Languages JSON; menü ve dil yönetimi.
+11-1 /api/volunteers; ortak API hizmeti ve API oturum aktarımı.
+12-1 Gönüllü dosya ve demo resim yükleme; normal/API.
+13-1 Gönüllü ve mali bağış dökümü; PDF, CSV, önizleme.
+14-1 Chart.js; 14-2 ScottPlot; ekip ve cinsiyet sayısı, kampanya nakdi toplamı.
+15-1 Dockerfile, docker-compose, Docker_Baslat.ps1, güvenli DB kopyası.
+16-1 DbScripts/BlazorApp17/16_*.sql: data ve log SHRINK, FULL BACKUP, VERIFYONLY, TestTable ile RESTORE ve CHECKDB; Projects/BlazorApp17/Veritabani_Bakim.ps1 adımları.
+Ek tasarım: Ana modelde gönüllü ekipleri öğretmenin iki tabloluk EF ilişkili veri uygulamasına uyarlama için eklendi. Kampanya ilişkisi ayrı Assignment tablosundan kurulur. Başvuruda tek ana yetkinlik tutulur. TC kimlik ve gerçek ödeme verileri toplanmaz. Finans kayıtları iptal statüsüyle saklanır. Başvurular ve bağışlar yetkili tarafından kaydedilir; bağlı kullanıcı kendi başvuru/bağışını okur.
+Canlı test ve kabul: Kurulumdan önce tamamlandı işareti konulmaz; iş planı ve raporlar gerçek sonuçlarla tamamlanacaktır.

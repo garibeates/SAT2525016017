@@ -1,0 +1,32 @@
+// Konum: dosyanın başındaki using bildirimleri.
+using Microsoft.AspNetCore.Authentication.Cookies;
+using Microsoft.AspNetCore.DataProtection;
+
+// Konum: builder.Build() çağrısından önce.
+// Aynı tarayıcıda iki sitenin oturum çerezleri birbirinin üzerine yazılmaz.
+var siteSuffix = builder.Configuration["Site:Suffix"] ?? "";
+var applicationName = $"{builder.Environment.ApplicationName}{siteSuffix}";
+foreach (var scheme in new[]
+{
+    IdentityConstants.ApplicationScheme,
+    IdentityConstants.ExternalScheme,
+    IdentityConstants.TwoFactorRememberMeScheme,
+    IdentityConstants.TwoFactorUserIdScheme
+})
+{
+    builder.Services.Configure<CookieAuthenticationOptions>(scheme, options =>
+    {
+        options.Cookie.Name = $"{applicationName}.{scheme}";
+    });
+}
+
+builder.Services.AddAntiforgery(options =>
+{
+    options.Cookie.Name = $"{applicationName}.Antiforgery";
+});
+builder.Services.AddDataProtection().SetApplicationName(applicationName);
+
+
+// Konum: mevcut app.UseHttpsRedirection() çağrısının yerine.
+if (app.Configuration.GetValue("HttpsRedirection:Enabled", true))
+    app.UseHttpsRedirection();

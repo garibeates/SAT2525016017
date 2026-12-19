@@ -1,0 +1,2 @@
+Yönerge 11 — API
+Gönüllüler ekranında API üzerinden işlem yap kutusunu işaretleyin: sorgu, yeni, güncelle ve sil işlemleri aynı ekrandan çalışır. Yönetici rolü gerekir. Kutuyu kaldırırsanız EF üzerinden doğrudan veri erişimi olur.

@@ -1,0 +1,8 @@
+﻿"foreign_key_name","schema_name","table_name","columns","referenced_schema_name","referenced_table_name","referenced_columns","on_delete","created_datetime","modified_datetime"
+"FK_AspNetRoleClaims_AspNetRoles_RoleId","dbo","AspNetRoleClaims","RoleId","dbo","AspNetRoles","Id","CASCADE","16.10.2026 07:34:50","16.10.2026 07:34:50"
+"FK_AspNetUserClaims_AspNetUsers_UserId","dbo","AspNetUserClaims","UserId","dbo","AspNetUsers","Id","CASCADE","16.10.2026 07:34:50","16.10.2026 07:34:50"
+"FK_AspNetUserLogins_AspNetUsers_UserId","dbo","AspNetUserLogins","UserId","dbo","AspNetUsers","Id","CASCADE","16.10.2026 07:34:51","16.10.2026 07:34:51"
+"FK_AspNetUserRoles_AspNetRoles_RoleId","dbo","AspNetUserRoles","RoleId","dbo","AspNetRoles","Id","CASCADE","16.10.2026 07:34:51","16.10.2026 07:34:51"
+"FK_AspNetUserRoles_AspNetUsers_UserId","dbo","AspNetUserRoles","UserId","dbo","AspNetUsers","Id","CASCADE","16.10.2026 07:34:51","16.10.2026 07:34:51"
+"FK_AspNetUserTokens_AspNetUsers_UserId","dbo","AspNetUserTokens","UserId","dbo","AspNetUsers","Id","CASCADE","16.10.2026 07:34:51","16.10.2026 07:34:51"
+"FK_Student_Department","School","Student","DepartmentId","School","Department","Id","CASCADE","16.10.2026 07:35:05","16.10.2026 07:35:05"

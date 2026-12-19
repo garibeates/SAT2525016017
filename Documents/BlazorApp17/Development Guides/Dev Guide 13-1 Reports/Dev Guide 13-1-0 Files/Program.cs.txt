@@ -1,0 +1,7 @@
+// Konum: builder.Build() çağrısından önceki servis kayıtları.
+// Rapor: eğitim amaçlı Community lisansı ve PDF/CSV üretimi
+QuestPDF.Settings.License = QuestPDF.Infrastructure.LicenseType.Community;
+builder.Services.AddSingleton<Reports.ReportImageReader>();
+builder.Services.AddSingleton<Reports.ReportRenderer>();
+builder.Services.AddSingleton<Reports.StudentReport>();
+builder.Services.AddSingleton<Reports.DepartmentReport>();

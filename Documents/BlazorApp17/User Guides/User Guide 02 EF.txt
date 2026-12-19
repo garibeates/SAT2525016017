@@ -1,0 +1,2 @@
+Yönerge 02 — Entity Framework
+Gönüllü yönetimi ve ekipler ana sayfalarında liste, filtre, sıralama, sayfalama ve CRUD kullanılır. SaveChangesAsync ve ilişkiler XDbContext içinde çalışır. Basit veya ayrı EF ekranı kullanılmaz.

@@ -1,0 +1,2 @@
+@* Konum: _framework/blazor.web.js scriptinden hemen önce. *@
+<script src="js/vendor/chart.umd.min.js"></script>

@@ -1,0 +1,2 @@
+Yönerge 12 — Resim yükleme
+Gönüllüler ekranında ilgili kaydın Resim yükle düğmesine basın. PNG/JPEG resim seçip onaylayın. Modalda normal veya API dosya aktarımı seçilebilir. Resim kalıcı Files/BlazorApp17A veya B içinde saklanır.

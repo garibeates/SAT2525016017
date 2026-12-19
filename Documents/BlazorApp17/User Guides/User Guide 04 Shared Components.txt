@@ -1,0 +1,2 @@
+Yönerge 04 — Ortak bileşenler
+Gönüllüler ve ekipler ekranlarında XFilter, XSort, XPager, XTable, XForm bileşenlerini kullanın. Kaydetmeden önce modalda düzenlenen kayıtlar bekleyen işlem olarak gösterilir.

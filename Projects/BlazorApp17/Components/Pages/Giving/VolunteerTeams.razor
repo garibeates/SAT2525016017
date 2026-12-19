@@ -1,0 +1,98 @@
+@page "/volunteerteams"
+@attribute [Microsoft.AspNetCore.Authorization.Authorize(Roles="SystemAdmin")]
+@attribute [NavMenuAuthorize("volunteerteams")]
+
+@* Sayfa başlığı *@
+<XPageTitle Title="Ekipler"
+            Subtitle="@($"Son yükleme: {(lastLoadMilliseconds ?? 0):F2} ms")" />
+
+@* Listeleme: filtreleme, sıralama ve sayfalama *@
+<XFilter TItem="Entity"
+         Model="dbModel"
+         Fields="fields"
+         OnChanged="LoadAsync" />
+
+<XSort TItem="Entity"
+       Model="dbModel"
+       Fields="fields"
+       OnChanged="LoadAsync" />
+
+<XPager TItem="Entity"
+        Model="dbModel"
+        OnChanged="LoadAsync" />
+
+
+@* Kayıt listesi ve tablo işlemleri *@
+<XTable TItem="Entity"
+        Model="dbModel"
+        Fields="fields"
+        ShowInlineActions="false"
+        OnNew="() => OpenFormAsync(Operation.Insert)"
+        OnUpdate="item => OpenFormAsync(Operation.Update, item)"
+        OnDelete="item => OpenFormAsync(Operation.Delete, item)"
+        OnSave="() => dbProvider.SetItemsAsync(dbModel)" />
+
+@using System.Diagnostics
+@using BlazorApp17.Components.XComponents
+@using FieldDefinitions
+@using DbModels
+@using DbProviders
+@using Helpers
+@using Entity=Entities.VolunteerTeam
+@using Enums
+
+@inject ModalService Modal
+@inject IDbModel<Entity> dbModel
+@inject IDbProvider<Entity> dbProvider
+
+@code
+{
+    private Task OpenFormAsync(Operation op, Entity? item = null) => XFormModal.ShowAsync(this, Modal, form, fields, op, item, dbModel.IsBusy, "Ekip işlemi");
+
+    #region Alan tanımları
+
+    // Alan tanımları sonradan değiştirilmediği için static ile tüm bileşen örneklerinde aynı dizi paylaşılır.
+    private static readonly FieldDefinition[] fields =
+    [
+        new(nameof(Entity.Id), "Id", "2-7,12,18-24,36"),
+        new(nameof(Entity.Name), "Ekip Adı", "ad1,ad2")
+    ];
+
+    #endregion
+
+    #region Veri yükleme
+
+    private double? lastLoadMilliseconds;
+
+    protected override Task OnInitializedAsync()
+    {
+        form = new XFormHelper<Entity>(dbModel);
+
+
+        return LoadAsync();
+    }
+
+    private async Task LoadAsync()
+    {
+        form.Close();
+        var stopwatch = Stopwatch.StartNew();
+        try
+        {
+            await dbProvider.GetItemsAsync(dbModel);
+        }
+        finally
+        {
+            stopwatch.Stop();
+            lastLoadMilliseconds = stopwatch.Elapsed.TotalMilliseconds;
+        }
+    }
+
+    #endregion
+
+    #region XForm işlemleri
+
+    private XFormHelper<Entity> form = default!;
+
+    #endregion
+
+}

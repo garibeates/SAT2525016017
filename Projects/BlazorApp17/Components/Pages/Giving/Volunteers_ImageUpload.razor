@@ -1,0 +1,14 @@
+@using Entities
+@using FileStorage
+@inject VolunteerImageService Images
+
+<XEntityImageUpload TItem="Volunteer"
+                    Item="Volunteer"
+                    Images="Images"
+                    Caption="@($"{Volunteer.Id} - {Volunteer.FirstName} {Volunteer.LastName}")" />
+
+@code
+{
+    [Parameter, EditorRequired]
+    public Volunteer Volunteer { get; set; } = default!;
+}

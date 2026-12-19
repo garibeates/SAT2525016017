@@ -1,0 +1,30 @@
+@page "/financial-reports"
+@attribute [Authorize(Roles=GivingService.Finance)]
+@attribute [NavMenuAuthorize("financial-reports")]
+@inject IDbContextFactory<XDbContext> Factory
+@inject DonationReport Report
+<PageTitle>Mali döküm</PageTitle>
+<h1 class="giving-title">Kampanya mali dökümü</h1>
+<div class="giving-form giving-panel">
+<label>Kampanya<select @bind="filter"><option value="0">Tümü</option>@foreach(var c in campaigns){<option value="@c.Id">@c.Name</option>}</select></label>
+<button class="btn btn-outline-success" @onclick="Load">Yenile</button>
+</div>
+<div class="d-flex flex-wrap gap-3 mb-3">
+<div class="giving-stat">Onaylı nakdi bağış<strong>@ApprovedCash.ToString("N2") TL</strong></div>
+<div class="giving-stat">Onaylı ayni kayıt<strong>@Filtered.Count(x=>x.Status==DonationStatus.Approved&&x.Kind==DonationKind.InKind)</strong></div>
+<div class="giving-stat">Bekleyen kayıt<strong>@Filtered.Count(x=>x.Status==DonationStatus.Pending)</strong></div>
+</div>
+<div class="giving-panel"><h2 class="h5">Filtrelenmiş kayıtlar • PDF / CSV</h2>
+<XReportActions TRow="Donation" Report="Report" ReadRows="ReadRows" FileName="bagis-dokumu" Disabled="@(!Filtered.Any())" />
+<div class="table-responsive"><table class="table giving-table"><thead><tr><th>Makbuz</th><th>Kampanya</th><th>Bağışçı</th><th>Değer</th><th>Durum</th></tr></thead><tbody>
+@foreach(var x in Filtered){<tr><td>@x.Receipt?.Number</td><td>@x.Campaign?.Name</td><td>@x.Donor?.Name</td><td>@(x.Kind==DonationKind.Cash?$"{x.Amount:N2} TL":$"{x.Quantity:N2} {x.Unit}")</td><td>@(x.Status==DonationStatus.Approved?"Onaylı":x.Status==DonationStatus.Pending?"Beklemede":"İptal")</td></tr>}
+</tbody></table></div></div>
+<p><a class="btn btn-outline-success" href="campaign-charts">Kampanya grafikleri</a></p>
+@code{
+private List<Donation> rows=[];private List<Campaign> campaigns=[];private int filter;
+private IEnumerable<Donation> Filtered=>rows.Where(x=>filter==0||x.CampaignId==filter);
+private decimal ApprovedCash=>Filtered.Where(x=>x.Kind==DonationKind.Cash&&x.Status==DonationStatus.Approved).Sum(x=>x.Amount);
+protected override Task OnInitializedAsync()=>Load();
+private async Task Load(){await using var db=await Factory.CreateDbContextAsync();campaigns=await db.Campaigns.AsNoTracking().ToListAsync();rows=await db.Donations.AsNoTracking().Include(x=>x.Donor).Include(x=>x.Campaign).Include(x=>x.Receipt).OrderByDescending(x=>x.Id).ToListAsync();}
+private Task<Donation[]> ReadRows()=>Task.FromResult(Filtered.ToArray());
+}

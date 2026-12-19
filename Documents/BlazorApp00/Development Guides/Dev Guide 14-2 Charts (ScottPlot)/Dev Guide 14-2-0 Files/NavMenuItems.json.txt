@@ -1,0 +1,12 @@
+{
+  "id": 24,
+  "group": "Students",
+  "text": "Students Charts (ScottPlot)",
+  "url": "students-charts-scottplot",
+  "icon": "📊",
+  "color": "#d7d7d7",
+  "order": 57,
+  "showInMenu": true,
+  "allowAnonymous": false,
+  "roles": []
+}

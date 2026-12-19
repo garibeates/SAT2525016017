@@ -1,0 +1,189 @@
+@page "/volunteers"
+@attribute [Microsoft.AspNetCore.Authorization.Authorize(Roles="SystemAdmin")]
+@attribute [NavMenuAuthorize("volunteers")]
+
+@* Sayfa başlığı *@
+<XPageTitle Title="Gönüllü yönetimi"
+            Subtitle="@($"Son yükleme: {(lastLoadMilliseconds ?? 0):F2} ms")" />
+
+@* Listeleme: filtreleme, sıralama ve sayfalama *@
+<XFilter TItem="Entity"
+         Model="dbModel"
+         Fields="fields"
+         OnChanged="LoadAsync" />
+
+<XSort TItem="Entity"
+       Model="dbModel"
+       Fields="fields"
+       OnChanged="LoadAsync" />
+
+<XPager TItem="Entity"
+        Model="dbModel"
+        OnChanged="LoadAsync" />
+
+@* Kayıt listesi ve tablo işlemleri *@
+<div class="d-flex flex-wrap align-items-center gap-3 my-3">
+    <label><input type="checkbox" @bind="useApi" @bind:after="LoadAsync" disabled="@(dbModel.IsBusy || dbModel.HasChanges)" /> API üzerinden işlem yap</label>
+    <span class="text-muted">Veri erişimi: Entity Framework Core</span>
+</div>
+<XReportActions TRow="VolunteerReportRow" Report="Report" ReadRows="Selected" FileName="gonulluler"
+                Disabled="@(dbModel.IsBusy || dbModel.HasChanges || !dbModel.HasSelection)" />
+<XTable TItem="Entity"
+        Model="dbModel"
+        Fields="fields"
+        ShowSelection="true"
+        ShowFormActions="true"
+        ShowInlineActions="false"
+        OnNew="() => OpenFormAsync(Operation.Insert)"
+        OnUpdate="item => OpenFormAsync(Operation.Update, item)"
+        OnDelete="item => OpenFormAsync(Operation.Delete, item)"
+        OnSave="SaveAsync" OnSelectionChanged="StateHasChanged"
+        RowActionsTitle="Resim yükle">
+    <RowActions Context="volunteer">
+        <button type="button"
+                class="btn btn-sm btn-outline-primary"
+                title="Resim yükle / seç"
+                aria-label="Resim yükle veya seç"
+                disabled="@(dbModel.IsBusy || dbModel.HasChanges || volunteer.Id <= 0)"
+                @onclick="() => OpenImageAsync(volunteer)">
+            Resim yükle
+        </button>
+    </RowActions>
+</XTable>
+
+@using System.Diagnostics
+@using BlazorApp17.Components.XComponents
+@using DbModels
+@using DbProviders
+@using Helpers
+@using Entities
+@using Entity=Entities.Volunteer
+@using Enums
+@using Extensions
+@using FieldDefinitions
+
+@using ApiServices
+@using Reports
+@using DbContexts
+@using Microsoft.EntityFrameworkCore
+@inject IDbContextFactory<XDbContext> Factory
+@inject VolunteerApiService Api
+@inject VolunteerReport Report
+@inject ModalService Modal
+@inject IDbProvider<Entity> dbProvider
+@inject IDbProvider<VolunteerTeam> volunteerteamProvider
+
+@code
+{
+    #region Alan tanımları
+
+    private readonly DbModel<Entity> dbModel = new();
+
+    private readonly DbModel<VolunteerTeam> volunteerteamModel = new();
+
+    private readonly FieldDefinition[] fields =
+    [
+        new(nameof(Entity.Id), "Id", "2-7,12,18-24,36"),
+        new(nameof(Entity.FirstName), "Ad", "ad1,ad2"),
+        new(nameof(Entity.LastName), "Soyad", "soyad1,soyad2"),
+        new(
+            nameof(Entity.Gender),
+            "Cinsiyet",
+            Options: Enum.GetValues<Gender>()
+                .Select(gender => new FieldOption(
+                    gender.ToInt().ToString(),
+                    gender.DisplaySymbolText()))
+                .ToArray()),
+        new(nameof(Entity.VolunteerTeamId), "Ekip", Options: [])
+    ];
+
+    #endregion
+
+    #region Veri yükleme
+
+    private double? lastLoadMilliseconds;
+
+    protected override async Task OnInitializedAsync()
+    {
+        form = new XFormHelper<Entity>(dbModel);
+        await LoadAsync();
+        await LoadVolunteerTeamsAsync();
+    }
+
+    private async Task LoadAsync()
+    {
+        form.Close();
+        var stopwatch = Stopwatch.StartNew();
+        try
+        {
+            if(useApi) await Api.GetItemsAsync(dbModel); else await dbProvider.GetItemsAsync(dbModel);
+        }
+        finally
+        {
+            stopwatch.Stop();
+            lastLoadMilliseconds = stopwatch.Elapsed.TotalMilliseconds;
+        }
+    }
+
+    private async Task LoadVolunteerTeamsAsync()
+    {
+        volunteerteamModel.Pagination.PageSize = 1000;
+        await volunteerteamProvider.GetItemsAsync(volunteerteamModel);
+        fields[4] = fields[4] with
+        {
+            Options = volunteerteamModel.Items
+                .Select(item => new FieldOption(item.Item.Id.ToString(), item.Item.ToString()))
+                .ToArray()
+        };
+    }
+
+    #endregion
+
+    private bool useApi;
+    private Task SaveAsync() => useApi ? Api.SetItemsAsync(dbModel) : dbProvider.SetItemsAsync(dbModel);
+    private async Task<VolunteerReportRow[]> Selected()
+    {
+        var ids=dbModel.Items.Where(x=>x.Selected).Select(x=>x.Item.Id).Where(x=>x>0).Distinct().ToArray();
+        if(ids.Length==0)throw new InvalidOperationException("Önce gönüllü seçin.");
+        await using var db=await Factory.CreateDbContextAsync();
+        var rows=await db.Volunteers.AsNoTracking().Include(x=>x.VolunteerTeam).Where(x=>ids.Contains(x.Id)).ToListAsync();
+        return rows.OrderBy(x=>Array.IndexOf(ids,x.Id)).Select(x=>new VolunteerReportRow{Id=x.Id,FirstName=x.FirstName,LastName=x.LastName,ImagePath=x.ImagePath,VolunteerTeamName=x.VolunteerTeam?.Name}).ToArray();
+    }
+
+    #region XForm işlemleri
+
+    private XFormHelper<Entity> form = default!;
+
+    private Task OpenFormAsync(Operation operation, Entity? item = null) =>
+        XFormModal.ShowAsync(this, Modal, form, fields, operation, item, dbModel.IsBusy, "Gönüllü işlemi");
+
+    private async Task OpenImageAsync(Entity volunteer)
+    {
+        if (dbModel.IsBusy || dbModel.HasChanges || volunteer.Id <= 0)
+        {
+            return;
+        }
+
+        var result = await Modal.Show<Volunteers_ImageUpload>(
+            new ModalOptions
+            {
+                Title = "Gönüllü resmi",
+                ShowFooter = false
+            },
+            new()
+            {
+                [nameof(Volunteers_ImageUpload.Volunteer)] = volunteer
+            });
+        if (result.Confirmed)
+        {
+            await LoadAsync();
+            if (!dbModel.IsError)
+            {
+                dbModel.Message = result.Value as string;
+            }
+        }
+    }
+
+    #endregion
+
+}

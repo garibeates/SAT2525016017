@@ -1,0 +1,5 @@
+﻿Genel bakış
+
+BlazorApp17; gönüllü ve bağış yönetimi. Yerel http://localhost:5217; Docker A http://localhost:8017 ve B http://localhost:8018. Demo verileri gerçeği temsil etmez. Yönetici sa; kurulumda belirlenen parola. Gerçek ödeme veya yasal makbuz servisi yoktur.
+
+Kabul kontrolü: işlemi yerel sistemde canlı doğrulayın.

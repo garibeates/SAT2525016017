@@ -1,0 +1,31 @@
+Yönerge 16-1 - Çalışma klasörü yapısı
+
+Çalışma kökü/
+    DbScripts/
+        BlazorApp00/
+            16_1_Shrink_Data.sql
+            16_2_Shrink_Log.sql
+            16_3_Backup_Database.sql
+            16_4_Restore_Database.sql
+            16_5_Insert_Restore_Test.sql
+            16_6_Select_Restore_Test.sql
+        BlazorAppNN/
+            (Aynı altı SQL betiği)
+    Backups/
+        BlazorApp00/
+            BlazorApp00_full_YYYYMMDD_HHmmss.bak
+        BlazorAppNN/
+            BlazorAppNN_full_YYYYMMDD_HHmmss.bak
+
+NN, öğrenci numarasının son iki basamağıdır; örneğin 08 için BlazorApp08 kullanılır.
+Klasörler hazırlıkta, .bak dosyaları yedekleme sırasında oluşur.
+dbo.TestTable yalnızca yedekten sonra deneme sırasında oluşturulur; restore sonrasında bulunmaz.
+Mac: Backups/BlazorApp00
+Windows: Backups\BlazorApp00
+Her iki yol da ana çalışma klasörüne göredir; kişiye özel tam yol gerekmez.
+
+Konteynerde:
+/var/opt/mssql/backup/
+    <proje adı>_full_YYYYMMDD_HHmmss.bak
+    restore/
+        <proje adı>_full_YYYYMMDD_HHmmss.bak

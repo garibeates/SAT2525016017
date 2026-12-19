@@ -1,0 +1,4 @@
+﻿"constraint_name","schema_name","table_name","column_name","default_definition","created_datetime","modified_datetime"
+"DF__Logs__Timestamp__7E37BEF6","dbo","Logs","Timestamp","(sysutcdatetime())","19.12.2026 11:58:12","19.12.2026 11:58:12"
+"DF__Logs_Trig__Times__01142BA1","dbo","Logs_Trigger","Timestamp","(sysutcdatetime())","19.12.2026 11:58:12","19.12.2026 11:58:12"
+"DF__Volunteer__Gende__6C190EBB","Giving","Volunteer","Gender","(CONVERT([tinyint],(0)))","19.12.2026 11:58:11","19.12.2026 11:58:11"

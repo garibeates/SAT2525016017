@@ -1,0 +1,5 @@
+﻿Docker ve veri ayrımı
+
+Kurulum tamamlandıktan sonra PowerShell ile Projects/BlazorApp17/Docker_Baslat.ps1 çalıştır. A port 8017, B 8018; veritabanları BlazorApp17 ve BlazorApp17B. B ilk çalıştırmada A’nın güvenli kopyasıdır. B’de demo kayıt ekle, A’da yokluğunu doğrula; test kaydını B’den temizle. Mevcut B üzerine yazılmaz.
+
+Kabul kontrolü: işlemi yerel sistemde canlı doğrulayın.
