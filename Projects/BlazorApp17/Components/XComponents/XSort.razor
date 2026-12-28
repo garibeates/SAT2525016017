@@ -3,7 +3,7 @@
 <div class="card card-body p-2 my-2 bg-@BackgroundColor bg-opacity-10">
     @* Sıralama alanı ve yönü *@
     <select class="form-select"
-            aria-label="Sıralama alanı ve yönü"
+            aria-label="@(LR["Sıralama alanı ve yönü"].Value)"
             @bind="Model.Pagination.OrderBy"
             @bind:after="() => OnChanged.InvokeAsync()"
             disabled="@Model.IsBusy">
@@ -12,7 +12,7 @@
             @foreach (var direction in Enum.GetValues<SortDirection>())
             {
                 <option value="@($"{definition.Name} {direction}")">
-                    @direction.Symbol() @definition.Label
+                    @direction.Symbol() @(LR[definition.Label].Value)
                 </option>
             }
         }

@@ -4,39 +4,39 @@
 @inject IDbContextFactory<XDbContext> Factory
 @inject GivingService Service
 @inject ModalService Modal
-<PageTitle>Bağış kayıtları</PageTitle>
-<h1 class="giving-title">Bağış kayıtları</h1>
+<PageTitle>@(LR["Bağış kayıtları"].Value)</PageTitle>
+<h1 class="giving-title">@(LR["Bağış kayıtları"].Value)</h1>
 @if(message is not null){<div class="alert alert-info" role="status">@message</div>}
-<div class="giving-panel"><h2 class="h5">Bağış girişi</h2>
+<div class="giving-panel"><h2 class="h5">@(LR["Bağış girişi"].Value)</h2>
     <EditForm Model="draft" OnValidSubmit="Save" @key="draft"><DataAnnotationsValidator/><ValidationSummary/>
     <div class="giving-form">
-        <label>Bağışçı<InputSelect @bind-Value="draft.DonorId"><option value="0">Seçiniz</option>@foreach(var d in donors.Where(x=>x.IsActive)){<option value="@d.Id">@d.Name</option>}</InputSelect></label>
-        <label>Kampanya<InputSelect @bind-Value="draft.CampaignId"><option value="0">Seçiniz</option>@foreach(var c in campaigns.Where(x=>x.IsActive)){<option value="@c.Id">@c.Name</option>}</InputSelect></label>
-        <label>Bağış türü<InputSelect @bind-Value="draft.Kind" @bind-Value:after="ChangeKind"><option value="Cash">Nakdi</option><option value="InKind">Ayni</option></InputSelect></label>
-        @if(draft.Kind==DonationKind.Cash){<label>Tutar (TL)<InputNumber @bind-Value="draft.Amount"/></label>}
-        else{<label>Miktar<InputNumber @bind-Value="draft.Quantity"/></label><label>Birim<InputText @bind-Value="draft.Unit"/></label>}
-        <label>Ödeme türü<InputSelect @bind-Value="draft.PaymentMethod"><option>Banka</option><option>Nakit</option><option>Ayni</option><option>Diğer</option></InputSelect></label>
-        <label>Not<InputText @bind-Value="draft.Note"/></label>
+        <label>@(LR["Bağışçı"].Value)<InputSelect @bind-Value="draft.DonorId"><option value="0">@(LR["Seçiniz"].Value)</option>@foreach(var d in donors.Where(x=>x.IsActive)){<option value="@d.Id">@d.Name</option>}</InputSelect></label>
+        <label>@(LR["Kampanya"].Value)<InputSelect @bind-Value="draft.CampaignId"><option value="0">@(LR["Seçiniz"].Value)</option>@foreach(var c in campaigns.Where(x=>x.IsActive)){<option value="@c.Id">@c.Name</option>}</InputSelect></label>
+        <label>@(LR["Bağış türü"].Value)<InputSelect @bind-Value="draft.Kind" @bind-Value:after="ChangeKind"><option value="Cash">@(LR["Nakdi"].Value)</option><option value="InKind">@(LR["Ayni"].Value)</option></InputSelect></label>
+        @if(draft.Kind==DonationKind.Cash){<label>@(LR["Tutar (TL)"].Value)<InputNumber @bind-Value="draft.Amount"/></label>}
+        else{<label>@(LR["Miktar"].Value)<InputNumber @bind-Value="draft.Quantity"/></label><label>@(LR["Birim"].Value)<InputText @bind-Value="draft.Unit"/></label>}
+        <label>@(LR["Ödeme türü"].Value)<InputSelect @bind-Value="draft.PaymentMethod"><option value="Banka">@(LR["Banka"].Value)</option><option value="Nakit">@(LR["Nakit"].Value)</option><option value="Ayni">@(LR["Ayni"].Value)</option><option value="Diğer">@(LR["Diğer"].Value)</option></InputSelect></label>
+        <label>@(LR["Not"].Value)<InputText @bind-Value="draft.Note"/></label>
     </div>
-    <button type="submit" disabled="@busy" class="btn btn-primary mt-3">Bağışı kaydet ve makbuz numarası oluştur</button>
+    <button type="submit" disabled="@busy" class="btn btn-primary mt-3">@(LR["Bağışı kaydet ve makbuz numarası oluştur"].Value)</button>
     </EditForm>
-    <p class="small text-muted mt-2 mb-0">Demo kaydıdır; ödeme alınmaz ve resmi mali makbuz oluşturulmaz.</p>
+    <p class="small text-muted mt-2 mb-0">@(LR["Demo kaydıdır; ödeme alınmaz ve resmi mali makbuz oluşturulmaz."].Value)</p>
 </div>
 <div class="giving-panel">
     <div class="giving-form mb-3">
-        <label>Bağışçı / makbuz<input @bind="search" @bind:event="oninput"/></label>
-        <label>Kampanya<select @bind="campaignFilter"><option value="0">Tümü</option>@foreach(var c in campaigns){<option value="@c.Id">@c.Name</option>}</select></label>
-        <label>Ödeme türü<select @bind="payment"><option value="">Tümü</option><option>Banka</option><option>Nakit</option><option>Ayni</option><option>Diğer</option><option>Demo</option></select></label>
-        <label>Durum<select @bind="status"><option value="">Tümü</option>@foreach(var s in Enum.GetValues<DonationStatus>()){<option value="@s.ToString()">@StatusText(s)</option>}</select></label>
+        <label>@(LR["Bağışçı / makbuz"].Value)<input @bind="search" @bind:event="oninput"/></label>
+        <label>@(LR["Kampanya"].Value)<select @bind="campaignFilter"><option value="0">@(LR["Tümü"].Value)</option>@foreach(var c in campaigns){<option value="@c.Id">@c.Name</option>}</select></label>
+        <label>@(LR["Ödeme türü"].Value)<select @bind="payment"><option value="">@(LR["Tümü"].Value)</option><option value="Banka">@(LR["Banka"].Value)</option><option value="Nakit">@(LR["Nakit"].Value)</option><option value="Ayni">@(LR["Ayni"].Value)</option><option value="Diğer">@(LR["Diğer"].Value)</option><option>Demo</option></select></label>
+        <label>@(LR["Durum"].Value)<select @bind="status"><option value="">@(LR["Tümü"].Value)</option>@foreach(var s in Enum.GetValues<DonationStatus>()){<option value="@s.ToString()">@StatusText(s)</option>}</select></label>
     </div>
-    <div class="table-responsive"><table class="table giving-table"><thead><tr><th>Makbuz No</th><th>Bağışçı</th><th>Kampanya</th><th>Değer</th><th>Ödeme</th><th>Durum</th><th>İşlem</th></tr></thead><tbody>
+    <div class="table-responsive"><table class="table giving-table"><thead><tr><th>@(LR["Makbuz No"].Value)</th><th>@(LR["Bağışçı"].Value)</th><th>@(LR["Kampanya"].Value)</th><th>@(LR["Değer"].Value)</th><th>@(LR["Ödeme"].Value)</th><th>@(LR["Durum"].Value)</th><th>@(LR["İşlem"].Value)</th></tr></thead><tbody>
     @foreach(var d in Filtered){
-        <tr><td>@d.Receipt?.Number</td><td>@d.Donor?.Name</td><td>@d.Campaign?.Name</td><td>@(d.Kind==DonationKind.Cash?$"{d.Amount:N2} TL":$"{d.Quantity:N2} {d.Unit}")</td><td>@d.PaymentMethod</td><td>@StatusText(d.Status)</td><td>
-        @if(d.Status==DonationStatus.Pending){<button disabled="@busy" class="btn btn-sm btn-success" @onclick="()=>ChangeStatus(d,DonationStatus.Approved)">Onayla</button>}
-        @if(d.Status!=DonationStatus.Cancelled){<button disabled="@busy" class="btn btn-sm btn-outline-danger" @onclick="()=>ChangeStatus(d,DonationStatus.Cancelled)">İptal</button>}
+        <tr><td>@d.Receipt?.Number</td><td>@d.Donor?.Name</td><td>@d.Campaign?.Name</td><td>@(d.Kind==DonationKind.Cash?$"{d.Amount:N2} TL":$"{d.Quantity:N2} {d.Unit}")</td><td>@(LR[d.PaymentMethod].Value)</td><td>@StatusText(d.Status)</td><td>
+        @if(d.Status==DonationStatus.Pending){<button disabled="@busy" class="btn btn-sm btn-success" @onclick="()=>ChangeStatus(d,DonationStatus.Approved)">@(LR["Onayla"].Value)</button>}
+        @if(d.Status!=DonationStatus.Cancelled){<button disabled="@busy" class="btn btn-sm btn-outline-danger" @onclick="()=>ChangeStatus(d,DonationStatus.Cancelled)">@(LR["İptal"].Value)</button>}
         </td></tr>
     }
-    @if(!Filtered.Any()){<tr><td colspan="7">Eşleşen kayıt bulunamadı.</td></tr>}
+    @if(!Filtered.Any()){<tr><td colspan="7">@(LR["Eşleşen kayıt bulunamadı."].Value)</td></tr>}
     </tbody></table></div>
 </div>
 @code{
@@ -45,7 +45,7 @@
     protected override Task OnInitializedAsync()=>Load();
     private async Task Load(){await using var db=await Factory.CreateDbContextAsync();campaigns=await db.Campaigns.AsNoTracking().ToListAsync();donors=await db.Donors.AsNoTracking().ToListAsync();rows=await db.Donations.AsNoTracking().Include(x=>x.Donor).Include(x=>x.Campaign).Include(x=>x.Receipt).OrderByDescending(x=>x.Id).ToListAsync();}
     private void ChangeKind(){draft.Amount=0;draft.Quantity=0;draft.Unit=null;draft.PaymentMethod=draft.Kind==DonationKind.Cash?"Banka":"Ayni";}
-    private static string StatusText(DonationStatus x)=>x switch{DonationStatus.Approved=>"Onaylı",DonationStatus.Cancelled=>"İptal",_=>"Beklemede"};
-    private async Task Save(){if(busy)return;busy=true;try{var number=await Service.RecordDonation(draft);message=$"Bağış kaydı oluşturuldu. Makbuz: {number}";draft=new();await Load();}catch(InvalidOperationException ex){message=ex.Message;}catch{message="Bağış kaydedilemedi. Girişleri kontrol edin.";}finally{busy=false;}}
-    private async Task ChangeStatus(Donation x,DonationStatus target){if(busy)return;busy=true;try{var result=await Modal.Show($"{x.Receipt?.Number} kaydı {StatusText(target)} durumuna geçirilsin mi?",ModalType.Confirm,"İşlem onayı");if(!result.Confirmed)return;await Service.SetDonationStatus(x.Id,target);message="Durum değiştirildi.";await Load();}catch(InvalidOperationException ex){message=ex.Message;}catch{message="Durum değiştirilemedi.";}finally{busy=false;}}
+    private string StatusText(DonationStatus x)=>x switch{DonationStatus.Approved=>LR["Onaylı"].Value,DonationStatus.Cancelled=>LR["İptal"].Value,_=>LR["Beklemede"].Value};
+    private async Task Save(){if(busy)return;busy=true;try{var number=await Service.RecordDonation(draft);message=LR["Bağış kaydı oluşturuldu. Makbuz: {0}",number].Value;draft=new();await Load();}catch(InvalidOperationException ex){message=ex.Message;}catch{message=LR["Bağış kaydedilemedi. Girişleri kontrol edin."].Value;}finally{busy=false;}}
+    private async Task ChangeStatus(Donation x,DonationStatus target){if(busy)return;busy=true;try{var result=await Modal.Show($"{x.Receipt?.Number} kaydı {StatusText(target)} durumuna geçirilsin mi?",ModalType.Confirm,LR["İşlem onayı"].Value);if(!result.Confirmed)return;await Service.SetDonationStatus(x.Id,target);message=LR["Durum değiştirildi."].Value;await Load();}catch(InvalidOperationException ex){message=ex.Message;}catch{message=LR["Durum değiştirilemedi."].Value;}finally{busy=false;}}
 }

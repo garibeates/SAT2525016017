@@ -1,28 +1,28 @@
 @page "/"
 @attribute [NavMenuAuthorize("")]
 @using GivingServices
-<PageTitle>Gönüllü ve Bağış Yönetim Sistemi</PageTitle>
+<PageTitle>@(LR["Gönüllü ve Bağış Yönetim Sistemi"].Value)</PageTitle>
 <div class="giving-panel" style="background:#e3f1ea;padding:2rem">
-    <h1 class="giving-title">Gönüllü ve Bağış Yönetim Sistemi</h1>
-    <p>Kampanyaları, bağışları ve gönüllü katkılarını tek bir yerden yönetin.</p>
+    <h1 class="giving-title">@(LR["Gönüllü ve Bağış Yönetim Sistemi"].Value)</h1>
+    <p>@(LR["Kampanyaları, bağışları ve gönüllü katkılarını tek bir yerden yönetin."].Value)</p>
     <AuthorizeView>
-        <NotAuthorized><a class="btn btn-primary" href="Account/Login">Giriş yap</a></NotAuthorized>
-        <Authorized><p>Hoş geldiniz, @context.User.Identity?.Name.</p></Authorized>
+        <NotAuthorized><a class="btn btn-primary" href="Account/Login">@(LR["Giriş yap"].Value)</a></NotAuthorized>
+        <Authorized><p>@(LR["Hoş geldiniz"].Value), @context.User.Identity?.Name.</p></Authorized>
     </AuthorizeView>
 </div>
 <AuthorizeView Roles="@GivingService.Coordination">
     <div class="row g-3 mb-3">
-        <div class="col-md-4"><div class="giving-panel h-100"><h2 class="h5">Kampanyalar</h2><p>Hedef, tarih ve aktiflik yönetimi.</p><a class="btn btn-outline-success" href="campaigns">Kampanyalara git</a></div></div>
-        <div class="col-md-4"><div class="giving-panel h-100"><h2 class="h5">Gönüllü başvuruları</h2><p>İletişim bilgileri, yetkinlik ve onay durumu.</p><a class="btn btn-outline-success" href="volunteer-applications">Başvuruları aç</a></div></div>
-        <div class="col-md-4"><div class="giving-panel h-100"><h2 class="h5">Görevler</h2><p>Görev ataması ve katılım saati.</p><a class="btn btn-outline-success" href="assignments">Görevleri aç</a></div></div>
+        <div class="col-md-4"><div class="giving-panel h-100"><h2 class="h5">@(LR["Kampanyalar"].Value)</h2><p>@(LR["Hedef, tarih ve aktiflik yönetimi."].Value)</p><a class="btn btn-outline-success" href="campaigns">@(LR["Kampanyalara git"].Value)</a></div></div>
+        <div class="col-md-4"><div class="giving-panel h-100"><h2 class="h5">@(LR["Gönüllü başvuruları"].Value)</h2><p>@(LR["İletişim bilgileri, yetkinlik ve onay durumu."].Value)</p><a class="btn btn-outline-success" href="volunteer-applications">@(LR["Başvuruları aç"].Value)</a></div></div>
+        <div class="col-md-4"><div class="giving-panel h-100"><h2 class="h5">@(LR["Görevler"].Value)</h2><p>@(LR["Görev ataması ve katılım saati."].Value)</p><a class="btn btn-outline-success" href="assignments">@(LR["Görevleri aç"].Value)</a></div></div>
     </div>
 </AuthorizeView>
 <AuthorizeView Roles="@GivingService.Finance">
     <div class="row g-3 mb-3">
-        <div class="col-md-4"><div class="giving-panel h-100"><h2 class="h5">Bağışçılar</h2><a href="donors" class="btn btn-outline-success">Bağışçı yönetimi</a></div></div>
-        <div class="col-md-4"><div class="giving-panel h-100"><h2 class="h5">Bağış kayıtları</h2><a href="donations" class="btn btn-outline-success">Bağış işlemleri</a></div></div>
-        <div class="col-md-4"><div class="giving-panel h-100"><h2 class="h5">Mali döküm</h2><a href="financial-reports" class="btn btn-outline-success">Rapor ve grafikler</a></div></div>
+        <div class="col-md-4"><div class="giving-panel h-100"><h2 class="h5">@(LR["Bağışçılar"].Value)</h2><a href="donors" class="btn btn-outline-success">@(LR["Bağışçı yönetimi"].Value)</a></div></div>
+        <div class="col-md-4"><div class="giving-panel h-100"><h2 class="h5">@(LR["Bağış kayıtları"].Value)</h2><a href="donations" class="btn btn-outline-success">@(LR["Bağış işlemleri"].Value)</a></div></div>
+        <div class="col-md-4"><div class="giving-panel h-100"><h2 class="h5">@(LR["Mali döküm"].Value)</h2><a href="financial-reports" class="btn btn-outline-success">@(LR["Rapor ve grafikler"].Value)</a></div></div>
     </div>
 </AuthorizeView>
-<details class="giving-panel"><summary>Dil örnekleri (RESX / JSON)</summary><Home_Operations_Resx /><Home_Operations_Json /></details>
-<p class="text-muted small">Öğrenci projesi • BlazorApp17 • Gerçek ödeme alınmaz.</p>
+<details class="giving-panel"><summary>@(LR["Dil örnekleri (RESX / JSON)"].Value)</summary><Home_Operations_Resx /><Home_Operations_Json /></details>
+<p class="text-muted small">@(LR["Öğrenci projesi • BlazorApp17 • Gerçek ödeme alınmaz."].Value)</p>

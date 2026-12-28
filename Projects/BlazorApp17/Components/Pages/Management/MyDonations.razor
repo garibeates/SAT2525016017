@@ -7,11 +7,11 @@
 @inject AuthenticationStateProvider Authentication
 @inject UserAccessService Access
 @inject IDbContextFactory<XDbContext> Factory
-<PageTitle>Bağışlarım</PageTitle>
-<h1 class="giving-title">Bağışlarım</h1>
-<div class="giving-panel"><div class="table-responsive"><table class="table giving-table"><thead><tr><th>Makbuz No</th><th>Kampanya</th><th>Bağış</th><th>Durum</th></tr></thead><tbody>
-@foreach(var x in rows){<tr><td>@x.Receipt?.Number</td><td>@x.Campaign?.Name</td><td>@(x.Kind==DonationKind.Cash?$"{x.Amount:N2} TL":$"{x.Quantity:N2} {x.Unit}")</td><td>@(x.Status==DonationStatus.Pending?"Beklemede":x.Status==DonationStatus.Approved?"Onaylı":"İptal")</td></tr>}
-@if(rows.Count==0){<tr><td colspan="4">Hesabınızla eşleşen bağış kaydı bulunmadı.</td></tr>}
+<PageTitle>@(LR["Bağışlarım"].Value)</PageTitle>
+<h1 class="giving-title">@(LR["Bağışlarım"].Value)</h1>
+<div class="giving-panel"><div class="table-responsive"><table class="table giving-table"><thead><tr><th>@(LR["Makbuz No"].Value)</th><th>@(LR["Kampanya"].Value)</th><th>@(LR["Bağış"].Value)</th><th>@(LR["Durum"].Value)</th></tr></thead><tbody>
+@foreach(var x in rows){<tr><td>@x.Receipt?.Number</td><td>@x.Campaign?.Name</td><td>@(x.Kind==DonationKind.Cash?$"{x.Amount:N2} TL":$"{x.Quantity:N2} {x.Unit}")</td><td>@(x.Status==DonationStatus.Pending?LR["Beklemede"].Value:x.Status==DonationStatus.Approved?LR["Onaylı"].Value:LR["İptal"].Value)</td></tr>}
+@if(rows.Count==0){<tr><td colspan="4">@(LR["Hesabınızla eşleşen bağış kaydı bulunmadı."].Value)</td></tr>}
 </tbody></table></div></div>
 @code{
 private List<Donation> rows=[];

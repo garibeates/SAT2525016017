@@ -30,7 +30,7 @@
             @if (file.Preview is not null)
             {
                 <img src="@file.Preview"
-                     alt="Seçilen dosya"
+                     alt="@(LR["Seçilen dosya"].Value)"
                      width="60"
                      height="60"
                      style="object-fit:contain" />
@@ -40,7 +40,7 @@
                     class="btn btn-sm btn-outline-secondary"
                     disabled="@(Disabled || uploading)"
                     @onclick="() => RemoveAsync(file.Id)">
-                Seçimden çıkar
+                @(LR["Seçimden çıkar"].Value)
             </button>
         </div>
     }

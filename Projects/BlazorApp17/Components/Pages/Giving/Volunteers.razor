@@ -3,8 +3,8 @@
 @attribute [NavMenuAuthorize("volunteers")]
 
 @* Sayfa başlığı *@
-<XPageTitle Title="Gönüllü yönetimi"
-            Subtitle="@($"Son yükleme: {(lastLoadMilliseconds ?? 0):F2} ms")" />
+<XPageTitle Title="@(LR["Gönüllü yönetimi"].Value)"
+            Subtitle="@(LR["Son yükleme: {0:F2} ms", lastLoadMilliseconds ?? 0].Value)" />
 
 @* Listeleme: filtreleme, sıralama ve sayfalama *@
 <XFilter TItem="Entity"
@@ -23,8 +23,8 @@
 
 @* Kayıt listesi ve tablo işlemleri *@
 <div class="d-flex flex-wrap align-items-center gap-3 my-3">
-    <label><input type="checkbox" @bind="useApi" @bind:after="LoadAsync" disabled="@(dbModel.IsBusy || dbModel.HasChanges)" /> API üzerinden işlem yap</label>
-    <span class="text-muted">Veri erişimi: Entity Framework Core</span>
+    <label><input type="checkbox" @bind="useApi" @bind:after="LoadAsync" disabled="@(dbModel.IsBusy || dbModel.HasChanges)" /> @(LR["API üzerinden işlem yap"].Value)</label>
+    <span class="text-muted">@(LR["Veri erişimi: Entity Framework Core"].Value)</span>
 </div>
 <XReportActions TRow="VolunteerReportRow" Report="Report" ReadRows="Selected" FileName="gonulluler"
                 Disabled="@(dbModel.IsBusy || dbModel.HasChanges || !dbModel.HasSelection)" />
@@ -38,15 +38,15 @@
         OnUpdate="item => OpenFormAsync(Operation.Update, item)"
         OnDelete="item => OpenFormAsync(Operation.Delete, item)"
         OnSave="SaveAsync" OnSelectionChanged="StateHasChanged"
-        RowActionsTitle="Resim yükle">
+        RowActionsTitle="@(LR["Resim yükle"].Value)">
     <RowActions Context="volunteer">
         <button type="button"
                 class="btn btn-sm btn-outline-primary"
-                title="Resim yükle / seç"
-                aria-label="Resim yükle veya seç"
+                title="@(LR["Resim yükle / seç"].Value)"
+                aria-label="@(LR["Resim yükle veya seç"].Value)"
                 disabled="@(dbModel.IsBusy || dbModel.HasChanges || volunteer.Id <= 0)"
                 @onclick="() => OpenImageAsync(volunteer)">
-            Resim yükle
+            @(LR["Resim yükle"].Value)
         </button>
     </RowActions>
 </XTable>
@@ -144,7 +144,7 @@
     private async Task<VolunteerReportRow[]> Selected()
     {
         var ids=dbModel.Items.Where(x=>x.Selected).Select(x=>x.Item.Id).Where(x=>x>0).Distinct().ToArray();
-        if(ids.Length==0)throw new InvalidOperationException("Önce gönüllü seçin.");
+        if(ids.Length==0)throw new InvalidOperationException(LR["Önce gönüllü seçin."].Value);
         await using var db=await Factory.CreateDbContextAsync();
         var rows=await db.Volunteers.AsNoTracking().Include(x=>x.VolunteerTeam).Where(x=>ids.Contains(x.Id)).ToListAsync();
         return rows.OrderBy(x=>Array.IndexOf(ids,x.Id)).Select(x=>new VolunteerReportRow{Id=x.Id,FirstName=x.FirstName,LastName=x.LastName,ImagePath=x.ImagePath,VolunteerTeamName=x.VolunteerTeam?.Name}).ToArray();
@@ -155,7 +155,7 @@
     private XFormHelper<Entity> form = default!;
 
     private Task OpenFormAsync(Operation operation, Entity? item = null) =>
-        XFormModal.ShowAsync(this, Modal, form, fields, operation, item, dbModel.IsBusy, "Gönüllü işlemi");
+        XFormModal.ShowAsync(this, Modal, form, fields, operation, item, dbModel.IsBusy, LR["Gönüllü işlemi"].Value);
 
     private async Task OpenImageAsync(Entity volunteer)
     {
@@ -167,7 +167,7 @@
         var result = await Modal.Show<Volunteers_ImageUpload>(
             new ModalOptions
             {
-                Title = "Gönüllü resmi",
+                Title = LR["Gönüllü resmi"].Value,
                 ShowFooter = false
             },
             new()

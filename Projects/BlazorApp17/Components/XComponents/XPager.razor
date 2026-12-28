@@ -4,14 +4,14 @@
     <div class="d-flex flex-wrap align-items-center gap-2">
         @* Sayfa boyutu *@
         <select class="form-select w-auto"
-                aria-label="Sayfa boyutu"
+                aria-label="@(LR["Sayfa boyutu"].Value)"
                 @bind="Model.Pagination.PageSize"
                 @bind:after="() => OnChanged.InvokeAsync()"
                 disabled="@Model.IsBusy">
             @foreach (var size in PageSizes)
             {
                 <option value="@size">
-                    @size kayıt
+                    @size @(LR["kayıt"].Value)
                 </option>
             }
         </select>
@@ -22,7 +22,7 @@
             {
                 <button type="button"
                         class="btn btn-outline-secondary"
-                        title="@direction.DisplayText()"
+                        title="@direction.DisplayText(LR)"
                         @onclick="() => GoToPageAsync(TargetPage(direction))"
                         disabled="@DirectionDisabled(direction)">
                     @direction.Symbol()
@@ -44,7 +44,7 @@
             {
                 <button type="button"
                         class="btn btn-outline-secondary"
-                        title="@direction.DisplayText()"
+                        title="@direction.DisplayText(LR)"
                         @onclick="() => GoToPageAsync(TargetPage(direction))"
                         disabled="@DirectionDisabled(direction)">
                     @direction.Symbol()
@@ -145,9 +145,9 @@
     {
         var pagination = Model.Pagination;
         return pagination.TotalPageCount == 0
-            ? "0 kayıt"
+            ? LR["0 kayıt"].Value
             : string.Format(
-            Format,
+            LR[Format].Value,
             pagination.TotalRecordCount,
             pagination.PageNumber,
             pagination.TotalPageCount);

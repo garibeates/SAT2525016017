@@ -17,13 +17,13 @@
                        value="@CurrentUrl" />
                 <button type="submit"
                         class="btn btn-sm btn-outline-secondary">
-                    Logout
+                    @(LR["Logout"].Value)
                 </button>
             </form>
         </Authorized>
         <NotAuthorized>
             <a class="btn btn-sm btn-outline-primary"
-               href="Account/Login">Login</a>
+               href="Account/Login">@(LR["Login"].Value)</a>
         </NotAuthorized>
     </AuthorizeView>
 </div>

@@ -19,12 +19,12 @@
                             aria-label="@($"{definition.Label} filtresi")"
                             @bind="Model.Where[definition.Name]">
                         <option value="">
-                            @definition.Label: Tümü
+                            @(LR[definition.Label].Value): @(LR["Tümü"].Value)
                         </option>
                         @foreach (var option in definition.Options)
                         {
                             <option value="@option.Value">
-                                @definition.Label: @option.Label
+                                @(LR[definition.Label].Value): @(definition.Name == "Gender" ? LR[option.Label].Value : option.Label)
                             </option>
                         }
                     </select>
@@ -37,7 +37,7 @@
                     class="btn btn-outline-@UIAction.Filter.Color()"
                     @onclick="() => OnChanged.InvokeAsync()"
                     disabled="@Model.IsBusy">
-                @UIAction.Filter.DisplaySymbolText()
+                @UIAction.Filter.DisplaySymbolText(LR)
             </button>
         </div>
     </div>
@@ -76,10 +76,10 @@
 
     #region Filtre görünümü
 
-    private static string Placeholder(FieldDefinition definition) =>
+    private string Placeholder(FieldDefinition definition) =>
         string.IsNullOrWhiteSpace(definition.Placeholder)
-        ? definition.Label
-        : $"{definition.Label} ({definition.Placeholder})";
+        ? LR[definition.Label].Value
+        : $"{LR[definition.Label].Value} ({LR[definition.Placeholder].Value})";
 
     #endregion
 

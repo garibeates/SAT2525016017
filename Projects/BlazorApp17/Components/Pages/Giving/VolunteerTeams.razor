@@ -3,8 +3,8 @@
 @attribute [NavMenuAuthorize("volunteerteams")]
 
 @* Sayfa başlığı *@
-<XPageTitle Title="Ekipler"
-            Subtitle="@($"Son yükleme: {(lastLoadMilliseconds ?? 0):F2} ms")" />
+<XPageTitle Title="@(LR["Ekipler"].Value)"
+            Subtitle="@(LR["Son yükleme: {0:F2} ms", lastLoadMilliseconds ?? 0].Value)" />
 
 @* Listeleme: filtreleme, sıralama ve sayfalama *@
 <XFilter TItem="Entity"
@@ -47,7 +47,7 @@
 
 @code
 {
-    private Task OpenFormAsync(Operation op, Entity? item = null) => XFormModal.ShowAsync(this, Modal, form, fields, op, item, dbModel.IsBusy, "Ekip işlemi");
+    private Task OpenFormAsync(Operation op, Entity? item = null) => XFormModal.ShowAsync(this, Modal, form, fields, op, item, dbModel.IsBusy, LR["Ekip işlemi"].Value);
 
     #region Alan tanımları
 

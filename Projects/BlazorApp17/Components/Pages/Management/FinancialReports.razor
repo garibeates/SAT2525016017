@@ -3,23 +3,23 @@
 @attribute [NavMenuAuthorize("financial-reports")]
 @inject IDbContextFactory<XDbContext> Factory
 @inject DonationReport Report
-<PageTitle>Mali döküm</PageTitle>
-<h1 class="giving-title">Kampanya mali dökümü</h1>
+<PageTitle>@(LR["Mali döküm"].Value)</PageTitle>
+<h1 class="giving-title">@(LR["Kampanya mali dökümü"].Value)</h1>
 <div class="giving-form giving-panel">
-<label>Kampanya<select @bind="filter"><option value="0">Tümü</option>@foreach(var c in campaigns){<option value="@c.Id">@c.Name</option>}</select></label>
-<button class="btn btn-outline-success" @onclick="Load">Yenile</button>
+<label>@(LR["Kampanya"].Value)<select @bind="filter"><option value="0">@(LR["Tümü"].Value)</option>@foreach(var c in campaigns){<option value="@c.Id">@c.Name</option>}</select></label>
+<button class="btn btn-outline-success" @onclick="Load">@(LR["Yenile"].Value)</button>
 </div>
 <div class="d-flex flex-wrap gap-3 mb-3">
-<div class="giving-stat">Onaylı nakdi bağış<strong>@ApprovedCash.ToString("N2") TL</strong></div>
-<div class="giving-stat">Onaylı ayni kayıt<strong>@Filtered.Count(x=>x.Status==DonationStatus.Approved&&x.Kind==DonationKind.InKind)</strong></div>
-<div class="giving-stat">Bekleyen kayıt<strong>@Filtered.Count(x=>x.Status==DonationStatus.Pending)</strong></div>
+<div class="giving-stat">@(LR["Onaylı nakdi bağış"].Value)<strong>@ApprovedCash.ToString("N2") TL</strong></div>
+<div class="giving-stat">@(LR["Onaylı ayni kayıt"].Value)<strong>@Filtered.Count(x=>x.Status==DonationStatus.Approved&&x.Kind==DonationKind.InKind)</strong></div>
+<div class="giving-stat">@(LR["Bekleyen kayıt"].Value)<strong>@Filtered.Count(x=>x.Status==DonationStatus.Pending)</strong></div>
 </div>
-<div class="giving-panel"><h2 class="h5">Filtrelenmiş kayıtlar • PDF / CSV</h2>
+<div class="giving-panel"><h2 class="h5">@(LR["Filtrelenmiş kayıtlar • PDF / CSV"].Value)</h2>
 <XReportActions TRow="Donation" Report="Report" ReadRows="ReadRows" FileName="bagis-dokumu" Disabled="@(!Filtered.Any())" />
-<div class="table-responsive"><table class="table giving-table"><thead><tr><th>Makbuz</th><th>Kampanya</th><th>Bağışçı</th><th>Değer</th><th>Durum</th></tr></thead><tbody>
-@foreach(var x in Filtered){<tr><td>@x.Receipt?.Number</td><td>@x.Campaign?.Name</td><td>@x.Donor?.Name</td><td>@(x.Kind==DonationKind.Cash?$"{x.Amount:N2} TL":$"{x.Quantity:N2} {x.Unit}")</td><td>@(x.Status==DonationStatus.Approved?"Onaylı":x.Status==DonationStatus.Pending?"Beklemede":"İptal")</td></tr>}
+<div class="table-responsive"><table class="table giving-table"><thead><tr><th>@(LR["Makbuz"].Value)</th><th>@(LR["Kampanya"].Value)</th><th>@(LR["Bağışçı"].Value)</th><th>@(LR["Değer"].Value)</th><th>@(LR["Durum"].Value)</th></tr></thead><tbody>
+@foreach(var x in Filtered){<tr><td>@x.Receipt?.Number</td><td>@x.Campaign?.Name</td><td>@x.Donor?.Name</td><td>@(x.Kind==DonationKind.Cash?$"{x.Amount:N2} TL":$"{x.Quantity:N2} {x.Unit}")</td><td>@(x.Status==DonationStatus.Approved?LR["Onaylı"].Value:x.Status==DonationStatus.Pending?LR["Beklemede"].Value:LR["İptal"].Value)</td></tr>}
 </tbody></table></div></div>
-<p><a class="btn btn-outline-success" href="campaign-charts">Kampanya grafikleri</a></p>
+<p><a class="btn btn-outline-success" href="campaign-charts">@(LR["Kampanya grafikleri"].Value)</a></p>
 @code{
 private List<Donation> rows=[];private List<Campaign> campaigns=[];private int filter;
 private IEnumerable<Donation> Filtered=>rows.Where(x=>filter==0||x.CampaignId==filter);

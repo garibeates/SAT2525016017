@@ -10,7 +10,7 @@
 
 <div class="my-3">
     <img src="@(pendingDelete || string.IsNullOrWhiteSpace(Images.GetPath(Item)) ? "images/no-image.svg" : Images.GetPath(Item))"
-         alt="Profil resmi"
+         alt="@(LR["Profil resmi"].Value)"
          width="120"
          height="120"
          style="object-fit:contain"
@@ -20,7 +20,7 @@
             class="btn btn-outline-danger ms-2"
             disabled="@(busy || string.IsNullOrWhiteSpace(Images.GetPath(Item)))"
             @onclick="MarkDelete">
-        Resmi kaldır
+        @(LR["Resmi kaldır"].Value)
     </button>
 </div>
 
@@ -28,7 +28,7 @@
     <input type="checkbox"
            @bind="useApi"
            disabled="@busy" />
-    Dosyayı API üzerinden gönder
+    @(LR["Dosyayı API üzerinden gönder"].Value)
 </label>
 
 <UploadFiles @ref="upload"
@@ -43,14 +43,14 @@
             class="btn btn-primary"
             disabled="@(busy || (!pendingDelete && selectedCount == 0))"
             @onclick="Save">
-        Kaydet
+        @(LR["Kaydet"].Value)
     </button>
 
     <button type="button"
             class="btn btn-secondary"
             disabled="@busy"
             @onclick="CancelAsync">
-        Vazgeç
+        @(LR["Vazgeç"].Value)
     </button>
 </div>
 

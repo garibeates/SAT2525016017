@@ -9,4 +9,232 @@
   <data name="Insert" xml:space="preserve"><value>Add</value></data>
   <data name="Update" xml:space="preserve"><value>Update</value></data>
   <data name="Delete" xml:space="preserve"><value>Delete</value></data>
+
+  <data name="Gönüllü ve Bağış Yönetim Sistemi" xml:space="preserve"><value>Volunteer and Donation Management System</value></data>
+  <data name="Kampanyaları, bağışları ve gönüllü katkılarını tek bir yerden yönetin." xml:space="preserve"><value>Manage campaigns, donations and volunteer contributions in one place.</value></data>
+  <data name="Giriş yap" xml:space="preserve"><value>Sign in</value></data>
+  <data name="Hoş geldiniz" xml:space="preserve"><value>Welcome</value></data>
+  <data name="Kampanyalar" xml:space="preserve"><value>Campaigns</value></data>
+  <data name="Hedef, tarih ve aktiflik yönetimi." xml:space="preserve"><value>Manage targets, dates and activity.</value></data>
+  <data name="Kampanyalara git" xml:space="preserve"><value>Go to campaigns</value></data>
+  <data name="Gönüllü başvuruları" xml:space="preserve"><value>Volunteer applications</value></data>
+  <data name="İletişim bilgileri, yetkinlik ve onay durumu." xml:space="preserve"><value>Contact information, skills and approval status.</value></data>
+  <data name="Başvuruları aç" xml:space="preserve"><value>Open applications</value></data>
+  <data name="Görevler" xml:space="preserve"><value>Assignments</value></data>
+  <data name="Görev ataması ve katılım saati." xml:space="preserve"><value>Assign duties and track participation hours.</value></data>
+  <data name="Görevleri aç" xml:space="preserve"><value>Open assignments</value></data>
+  <data name="Bağışçılar" xml:space="preserve"><value>Donors</value></data>
+  <data name="Bağışçı yönetimi" xml:space="preserve"><value>Manage donors</value></data>
+  <data name="Bağış kayıtları" xml:space="preserve"><value>Donation records</value></data>
+  <data name="Bağış işlemleri" xml:space="preserve"><value>Manage donations</value></data>
+  <data name="Mali döküm" xml:space="preserve"><value>Financial report</value></data>
+  <data name="Rapor ve grafikler" xml:space="preserve"><value>Reports and charts</value></data>
+  <data name="Dil örnekleri (RESX / JSON)" xml:space="preserve"><value>Language examples (RESX / JSON)</value></data>
+  <data name="Öğrenci projesi • BlazorApp17 • Gerçek ödeme alınmaz." xml:space="preserve"><value>Student project • BlazorApp17 • No real payments are collected.</value></data>
+  <data name="Gönüllü yönetimi" xml:space="preserve"><value>Volunteer management</value></data>
+  <data name="Ekipler" xml:space="preserve"><value>Teams</value></data>
+  <data name="Son yükleme: {0:F2} ms" xml:space="preserve"><value>Last load: {0:F2} ms</value></data>
+  <data name="API üzerinden işlem yap" xml:space="preserve"><value>Use API</value></data>
+  <data name="Veri erişimi: Entity Framework Core" xml:space="preserve"><value>Data access: Entity Framework Core</value></data>
+  <data name="Resim yükle" xml:space="preserve"><value>Upload image</value></data>
+  <data name="Resim yükle / seç" xml:space="preserve"><value>Upload / select image</value></data>
+  <data name="Resim yükle veya seç" xml:space="preserve"><value>Upload or select image</value></data>
+  <data name="Ad" xml:space="preserve"><value>First name</value></data>
+  <data name="Soyad" xml:space="preserve"><value>Last name</value></data>
+  <data name="Cinsiyet" xml:space="preserve"><value>Gender</value></data>
+  <data name="Ekip" xml:space="preserve"><value>Team</value></data>
+  <data name="Ekip Adı" xml:space="preserve"><value>Team name</value></data>
+  <data name="Oluşturan" xml:space="preserve"><value>Created by</value></data>
+  <data name="Oluşturulma zamanı" xml:space="preserve"><value>Created at</value></data>
+  <data name="Resim" xml:space="preserve"><value>Image</value></data>
+  <data name="Gönüllü işlemi" xml:space="preserve"><value>Volunteer operation</value></data>
+  <data name="Ekip işlemi" xml:space="preserve"><value>Team operation</value></data>
+  <data name="Gönüllü resmi" xml:space="preserve"><value>Volunteer image</value></data>
+  <data name="Önce gönüllü seçin." xml:space="preserve"><value>Select a volunteer first.</value></data>
+  <data name="♂ Erkek" xml:space="preserve"><value>♂ Male</value></data>
+  <data name="♀ Kadın" xml:space="preserve"><value>♀ Female</value></data>
+  <data name="Erkek" xml:space="preserve"><value>Male</value></data>
+  <data name="Kadın" xml:space="preserve"><value>Female</value></data>
+  <data name="Tümü" xml:space="preserve"><value>All</value></data>
+  <data name="Filtrele" xml:space="preserve"><value>Filter</value></data>
+  <data name="Sıralama alanı ve yönü" xml:space="preserve"><value>Sort field and direction</value></data>
+  <data name="Sayfa boyutu" xml:space="preserve"><value>Page size</value></data>
+  <data name="kayıt" xml:space="preserve"><value>records</value></data>
+  <data name="Sayfa {1} / {2} · {0:N0} kayıt" xml:space="preserve"><value>Page {1} / {2} · {0:N0} records</value></data>
+  <data name="0 kayıt" xml:space="preserve"><value>0 records</value></data>
+  <data name="İlk sayfa" xml:space="preserve"><value>First page</value></data>
+  <data name="Önceki sayfa" xml:space="preserve"><value>Previous page</value></data>
+  <data name="Sonraki sayfa" xml:space="preserve"><value>Next page</value></data>
+  <data name="Son sayfa" xml:space="preserve"><value>Last page</value></data>
+  <data name="İşlemler" xml:space="preserve"><value>Actions</value></data>
+  <data name="Formda güncelle" xml:space="preserve"><value>Edit in form</value></data>
+  <data name="Formda sil" xml:space="preserve"><value>Delete in form</value></data>
+  <data name="Raporu göster" xml:space="preserve"><value>Show report</value></data>
+  <data name="PDF indir" xml:space="preserve"><value>Download PDF</value></data>
+  <data name="CSV indir" xml:space="preserve"><value>Download CSV</value></data>
+  <data name="Rapor oluşturulamadı. Seçimi ve bağlantıyı kontrol edin." xml:space="preserve"><value>Could not generate the report. Check the selection and connection.</value></data>
+  <data name="Profil resmi" xml:space="preserve"><value>Profile image</value></data>
+  <data name="Resmi kaldır" xml:space="preserve"><value>Remove image</value></data>
+  <data name="Dosyayı API üzerinden gönder" xml:space="preserve"><value>Send file via API</value></data>
+  <data name="Kaydet" xml:space="preserve"><value>Save</value></data>
+  <data name="Vazgeç" xml:space="preserve"><value>Cancel</value></data>
+  <data name="Seçilen dosya" xml:space="preserve"><value>Selected file</value></data>
+  <data name="Seçimden çıkar" xml:space="preserve"><value>Remove from selection</value></data>
+  <data name="Görev ve katılım" xml:space="preserve"><value>Assignments and participation</value></data>
+  <data name="Gönüllü görev ve katılım" xml:space="preserve"><value>Volunteer assignments and participation</value></data>
+  <data name="Görev ata" xml:space="preserve"><value>Assign duty</value></data>
+  <data name="Aktif gönüllü" xml:space="preserve"><value>Active volunteer</value></data>
+  <data name="Seçin" xml:space="preserve"><value>Select</value></data>
+  <data name="Seçiniz" xml:space="preserve"><value>Select</value></data>
+  <data name="Kampanya" xml:space="preserve"><value>Campaign</value></data>
+  <data name="Görev / rol" xml:space="preserve"><value>Duty / role</value></data>
+  <data name="Görev tarihi" xml:space="preserve"><value>Assignment date</value></data>
+  <data name="Görevi kaydet" xml:space="preserve"><value>Save assignment</value></data>
+  <data name="Katılım saati ekle" xml:space="preserve"><value>Add participation hours</value></data>
+  <data name="Görev" xml:space="preserve"><value>Assignment</value></data>
+  <data name="Gün" xml:space="preserve"><value>Day</value></data>
+  <data name="Saat" xml:space="preserve"><value>Hours</value></data>
+  <data name="Saati kaydet" xml:space="preserve"><value>Save hours</value></data>
+  <data name="Görev listesi" xml:space="preserve"><value>Assignment list</value></data>
+  <data name="Gönüllü" xml:space="preserve"><value>Volunteer</value></data>
+  <data name="Tarih" xml:space="preserve"><value>Date</value></data>
+  <data name="Toplam saat" xml:space="preserve"><value>Total hours</value></data>
+  <data name="Görev atandı." xml:space="preserve"><value>Assignment created.</value></data>
+  <data name="Görev kaydedilemedi." xml:space="preserve"><value>Could not save the assignment.</value></data>
+  <data name="Katılım saati kaydedildi." xml:space="preserve"><value>Participation hours saved.</value></data>
+  <data name="Katılım kaydedilemedi." xml:space="preserve"><value>Could not save participation.</value></data>
+  <data name="Yeni kampanya" xml:space="preserve"><value>New campaign</value></data>
+  <data name="Kampanyayı düzenle" xml:space="preserve"><value>Edit campaign</value></data>
+  <data name="Kampanya adı" xml:space="preserve"><value>Campaign name</value></data>
+  <data name="Hedef (TL)" xml:space="preserve"><value>Target (TRY)</value></data>
+  <data name="Başlangıç" xml:space="preserve"><value>Start</value></data>
+  <data name="Bitiş" xml:space="preserve"><value>End</value></data>
+  <data name="Açıklama" xml:space="preserve"><value>Description</value></data>
+  <data name="Aktif" xml:space="preserve"><value>Active</value></data>
+  <data name="Pasif" xml:space="preserve"><value>Inactive</value></data>
+  <data name="Temizle" xml:space="preserve"><value>Clear</value></data>
+  <data name="Kampanya ara" xml:space="preserve"><value>Search campaigns</value></data>
+  <data name="Yenile" xml:space="preserve"><value>Refresh</value></data>
+  <data name="Hedef" xml:space="preserve"><value>Target</value></data>
+  <data name="Onaylı nakdi bağış" xml:space="preserve"><value>Approved cash donations</value></data>
+  <data name="Durum" xml:space="preserve"><value>Status</value></data>
+  <data name="İşlem" xml:space="preserve"><value>Action</value></data>
+  <data name="Düzenle" xml:space="preserve"><value>Edit</value></data>
+  <data name="Kampanya kaydedildi." xml:space="preserve"><value>Campaign saved.</value></data>
+  <data name="Kampanya kaydedilemedi. Alanları kontrol edin." xml:space="preserve"><value>Could not save the campaign. Check the fields.</value></data>
+  <data name="Yeni bağışçı" xml:space="preserve"><value>New donor</value></data>
+  <data name="Bağışçıyı düzenle" xml:space="preserve"><value>Edit donor</value></data>
+  <data name="Ad soyad / kurum" xml:space="preserve"><value>Full name / organization</value></data>
+  <data name="E-posta" xml:space="preserve"><value>Email</value></data>
+  <data name="Telefon" xml:space="preserve"><value>Phone</value></data>
+  <data name="Bağışçı adı" xml:space="preserve"><value>Donor name</value></data>
+  <data name="Ad veya e-posta ara" xml:space="preserve"><value>Search name or email</value></data>
+  <data name="Ad / Kurum" xml:space="preserve"><value>Name / Organization</value></data>
+  <data name="No" xml:space="preserve"><value>No.</value></data>
+  <data name="Bağışçı kaydedildi." xml:space="preserve"><value>Donor saved.</value></data>
+  <data name="Kayıt yapılamadı. Alanları veya e-postayı kontrol edin." xml:space="preserve"><value>Could not save. Check the fields or email.</value></data>
+  <data name="Bağış girişi" xml:space="preserve"><value>Record donation</value></data>
+  <data name="Bağışçı" xml:space="preserve"><value>Donor</value></data>
+  <data name="Bağış türü" xml:space="preserve"><value>Donation type</value></data>
+  <data name="Nakdi" xml:space="preserve"><value>Cash</value></data>
+  <data name="Ayni" xml:space="preserve"><value>In-kind</value></data>
+  <data name="Tutar (TL)" xml:space="preserve"><value>Amount (TRY)</value></data>
+  <data name="Miktar" xml:space="preserve"><value>Quantity</value></data>
+  <data name="Birim" xml:space="preserve"><value>Unit</value></data>
+  <data name="Ödeme türü" xml:space="preserve"><value>Payment method</value></data>
+  <data name="Banka" xml:space="preserve"><value>Bank transfer</value></data>
+  <data name="Nakit" xml:space="preserve"><value>Cash</value></data>
+  <data name="Diğer" xml:space="preserve"><value>Other</value></data>
+  <data name="Not" xml:space="preserve"><value>Note</value></data>
+  <data name="Bağışı kaydet ve makbuz numarası oluştur" xml:space="preserve"><value>Save donation and generate receipt number</value></data>
+  <data name="Demo kaydıdır; ödeme alınmaz ve resmi mali makbuz oluşturulmaz." xml:space="preserve"><value>Demo record; no payments or official financial receipts are issued.</value></data>
+  <data name="Bağışçı / makbuz" xml:space="preserve"><value>Donor / receipt</value></data>
+  <data name="Makbuz No" xml:space="preserve"><value>Receipt No.</value></data>
+  <data name="Değer" xml:space="preserve"><value>Value</value></data>
+  <data name="Ödeme" xml:space="preserve"><value>Payment</value></data>
+  <data name="Onayla" xml:space="preserve"><value>Approve</value></data>
+  <data name="İptal" xml:space="preserve"><value>Cancel</value></data>
+  <data name="Eşleşen kayıt bulunamadı." xml:space="preserve"><value>No matching records.</value></data>
+  <data name="Onaylı" xml:space="preserve"><value>Approved</value></data>
+  <data name="Beklemede" xml:space="preserve"><value>Pending</value></data>
+  <data name="Bağış kaydedilemedi. Girişleri kontrol edin." xml:space="preserve"><value>Could not save donation. Check the entries.</value></data>
+  <data name="İşlem onayı" xml:space="preserve"><value>Confirm action</value></data>
+  <data name="Durum değiştirildi." xml:space="preserve"><value>Status changed.</value></data>
+  <data name="Durum değiştirilemedi." xml:space="preserve"><value>Could not change status.</value></data>
+  <data name="Kampanya mali dökümü" xml:space="preserve"><value>Campaign financial report</value></data>
+  <data name="Onaylı ayni kayıt" xml:space="preserve"><value>Approved in-kind donations</value></data>
+  <data name="Bekleyen kayıt" xml:space="preserve"><value>Pending records</value></data>
+  <data name="Filtrelenmiş kayıtlar • PDF / CSV" xml:space="preserve"><value>Filtered records • PDF / CSV</value></data>
+  <data name="Makbuz" xml:space="preserve"><value>Receipt</value></data>
+  <data name="Kampanya grafikleri" xml:space="preserve"><value>Campaign charts</value></data>
+  <data name="Onaylı nakdi bağış tutarları (TL). Ayni bağışlar TL hesaplamasına dahil edilmez." xml:space="preserve"><value>Approved cash donation amounts (TRY). In-kind donations are excluded from the cash totals.</value></data>
+  <data name="Grafik aracı" xml:space="preserve"><value>Chart library</value></data>
+  <data name="Kampanya bazlı nakdi bağış" xml:space="preserve"><value>Cash donations by campaign</value></data>
+  <data name="Onaylı TL" xml:space="preserve"><value>Approved TRY</value></data>
+  <data name="Başvurum" xml:space="preserve"><value>My application</value></data>
+  <data name="Hesabınızla eşleşen gönüllü başvurusu bulunamadı. Koordinatörle iletişim kurun." xml:space="preserve"><value>No volunteer application matches your account. Contact the coordinator.</value></data>
+  <data name="Ad:" xml:space="preserve"><value>Name:</value></data>
+  <data name="Yetkinlik:" xml:space="preserve"><value>Skills:</value></data>
+  <data name="Durum:" xml:space="preserve"><value>Status:</value></data>
+  <data name="Taslak" xml:space="preserve"><value>Draft</value></data>
+  <data name="İncelemede" xml:space="preserve"><value>Under review</value></data>
+  <data name="Onaylandı" xml:space="preserve"><value>Approved</value></data>
+  <data name="Tamamlandı" xml:space="preserve"><value>Completed</value></data>
+  <data name="Reddedildi" xml:space="preserve"><value>Rejected</value></data>
+  <data name="Askıda" xml:space="preserve"><value>Suspended</value></data>
+  <data name="Arşiv" xml:space="preserve"><value>Archived</value></data>
+  <data name="Bağışlarım" xml:space="preserve"><value>My donations</value></data>
+  <data name="Bağış" xml:space="preserve"><value>Donation</value></data>
+  <data name="Hesabınızla eşleşen bağış kaydı bulunmadı." xml:space="preserve"><value>No donations match your account.</value></data>
+  <data name="Önce gönüllü kaydını oluşturun, ardından iletişim ve başvuru bilgilerini ekleyin." xml:space="preserve"><value>Create a volunteer record first, then enter contact and application details.</value></data>
+  <data name="Gönüllü kaydı" xml:space="preserve"><value>Volunteer record</value></data>
+  <data name="Başvuru bilgileri" xml:space="preserve"><value>Application details</value></data>
+  <data name="Yetkinlik" xml:space="preserve"><value>Skills</value></data>
+  <data name="Ret / karar notu" xml:space="preserve"><value>Rejection / decision note</value></data>
+  <data name="Varsa gerekçe" xml:space="preserve"><value>Reason, if applicable</value></data>
+  <data name="Geçiş" xml:space="preserve"><value>Transition</value></data>
+  <data name="Başvuru kaydedildi." xml:space="preserve"><value>Application saved.</value></data>
+  <data name="Başvuru kaydedilemedi." xml:space="preserve"><value>Could not save application.</value></data>
+  <data name="Onay" xml:space="preserve"><value>Confirm</value></data>
+  <data name="Durum güncellendi." xml:space="preserve"><value>Status updated.</value></data>
+  <data name="İşlem başarısız." xml:space="preserve"><value>Operation failed.</value></data>
+  <data name="Ekiplere ve cinsiyete göre gönüllü sayıları" xml:space="preserve"><value>Volunteer counts by team and gender</value></data>
+  <data name="Ekiplere göre gönüllü sayıları" xml:space="preserve"><value>Volunteer counts by team</value></data>
+  <data name="Grafik türü" xml:space="preserve"><value>Chart type</value></data>
+  <data name="Gösterilecek veri yok." xml:space="preserve"><value>No data to display.</value></data>
+  <data name="Grafik verileri" xml:space="preserve"><value>Chart data</value></data>
+  <data name="Kategori" xml:space="preserve"><value>Category</value></data>
+  <data name="Seri" xml:space="preserve"><value>Series</value></data>
+  <data name="Gönüllü sayısı" xml:space="preserve"><value>Volunteer count</value></data>
+  <data name="Listele" xml:space="preserve"><value>List</value></data>
+  <data name="Tarih ve saatler Türkiye saatine göredir. Bitiş günü dahildir." xml:space="preserve"><value>Dates and times use Turkey time. The end date is inclusive.</value></data>
+  <data name="Kayıt bulunamadı." xml:space="preserve"><value>No records found.</value></data>
+  <data name="Çeviri" xml:space="preserve"><value>Translation</value></data>
+  <data name="Logout" xml:space="preserve"><value>Logout</value></data>
+  <data name="Login" xml:space="preserve"><value>Login</value></data>
+  <data name="Operation" xml:space="preserve"><value>Operation</value></data>
+  <data name="Value" xml:space="preserve"><value>Value</value></data>
+  <data name="Color" xml:space="preserve"><value>Color</value></data>
+  <data name="Symbol" xml:space="preserve"><value>Symbol</value></data>
+  <data name="Localization.Key" xml:space="preserve"><value>Localization key</value></data>
+  <data name="Localization.Value" xml:space="preserve"><value>Localization value</value></data>
+  <data name="ad1,ad2" xml:space="preserve"><value>name1,name2</value></data>
+  <data name="soyad1,soyad2" xml:space="preserve"><value>surname1,surname2</value></data>
+  <data name="Resim yok" xml:space="preserve"><value>No image</value></data>
+  <data name="Bağış kaydı oluşturuldu. Makbuz: {0}" xml:space="preserve"><value>Donation recorded. Receipt: {0}</value></data>
+  <data name="New" xml:space="preserve"><value>New</value></data>
+  <data name="Save" xml:space="preserve"><value>Save</value></data>
+  <data name="Cancel" xml:space="preserve"><value>Cancel</value></data>
+  <data name="List" xml:space="preserve"><value>List</value></data>
+  <data name="Filter" xml:space="preserve"><value>Filter</value></data>
+  <data name="SelectAll" xml:space="preserve"><value>Select all</value></data>
+  <data name="ClearSelection" xml:space="preserve"><value>Clear selection</value></data>
+  <data name="InvertSelection" xml:space="preserve"><value>Invert selection</value></data>
+  <data name="Close" xml:space="preserve"><value>Close</value></data>
+  <data name="Male" xml:space="preserve"><value>Male</value></data>
+  <data name="Female" xml:space="preserve"><value>Female</value></data>
+  <data name="First" xml:space="preserve"><value>First page</value></data>
+  <data name="Previous" xml:space="preserve"><value>Previous page</value></data>
+  <data name="Next" xml:space="preserve"><value>Next page</value></data>
+  <data name="Last" xml:space="preserve"><value>Last page</value></data>
 </root>

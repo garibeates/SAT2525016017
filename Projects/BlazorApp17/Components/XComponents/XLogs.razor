@@ -4,7 +4,7 @@
 
 <div class="d-flex flex-wrap align-items-end gap-2 my-2">
     <label>
-        Başlangıç
+        @(LR["Başlangıç"].Value)
         <input type="date"
                class="form-control"
                @bind="from"
@@ -12,7 +12,7 @@
                disabled="@model.IsBusy" />
     </label>
     <label>
-        Bitiş
+        @(LR["Bitiş"].Value)
         <input type="date"
                class="form-control"
                @bind="to"
@@ -23,10 +23,10 @@
             class="btn btn-primary"
             @onclick="LoadAsync"
             disabled="@model.IsBusy">
-        Listele
+        @(LR["Listele"].Value)
     </button>
 </div>
-<p class="text-muted">Tarih ve saatler Türkiye saatine göredir. Bitiş günü dahildir.</p>
+<p class="text-muted">@(LR["Tarih ve saatler Türkiye saatine göredir. Bitiş günü dahildir."].Value)</p>
 
 <XTable TItem="TItem"
         Model="model"

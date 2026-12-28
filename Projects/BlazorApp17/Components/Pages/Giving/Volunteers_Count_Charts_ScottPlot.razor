@@ -8,18 +8,18 @@
 @inject IDbModel<ChartRow> dbModel
 @inject IDbProvider<ChartRow> dbProvider
 
-<XPageTitle Title="Ekiplere ve cinsiyete göre gönüllü sayıları" Subtitle="ScottPlot" />
+<XPageTitle Title="@(LR["Ekiplere ve cinsiyete göre gönüllü sayıları"].Value)" Subtitle="ScottPlot" />
 
 <button type="button" class="btn btn-primary mb-3" disabled="@dbModel.IsBusy" @onclick="LoadAsync">
-    Yenile
+    @(LR["Yenile"].Value)
 </button>
 
-<XTabControl Label="Grafik türü">
+<XTabControl Label="@(LR["Grafik türü"].Value)">
     <XTabPage Key="bar" Title="Bar">
-        <XChartScottPlot Series="series" Type="ChartType.Bar" Title="Ekiplere göre gönüllü sayıları" />
+        <XChartScottPlot Series="series" Type="ChartType.Bar" Title="@(LR["Ekiplere göre gönüllü sayıları"].Value)" />
     </XTabPage>
     <XTabPage Key="line" Title="Line">
-        <XChartScottPlot Series="series" Type="ChartType.Line" Title="Ekiplere göre gönüllü sayıları" />
+        <XChartScottPlot Series="series" Type="ChartType.Line" Title="@(LR["Ekiplere göre gönüllü sayıları"].Value)" />
     </XTabPage>
     <XTabPage Key="pie" Title="Pie">
         <div class="row g-4">
@@ -32,12 +32,12 @@
         </div>
         @if (series.Count == 0)
         {
-            <p role="status">Gösterilecek veri yok.</p>
+            <p role="status">@(LR["Gösterilecek veri yok."].Value)</p>
         }
     </XTabPage>
 </XTabControl>
 
-<h2 class="h5 mt-4">Grafik verileri</h2>
+<h2 class="h5 mt-4">@(LR["Grafik verileri"].Value)</h2>
 <XTable TItem="ChartRow" Model="dbModel" Fields="fields"
         ShowInlineActions="false" ShowFormActions="false" ShowSelection="false" />
 

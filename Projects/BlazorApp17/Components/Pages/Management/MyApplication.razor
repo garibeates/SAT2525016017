@@ -7,14 +7,14 @@
 @inject AuthenticationStateProvider Authentication
 @inject UserAccessService Access
 @inject IDbContextFactory<XDbContext> Factory
-<PageTitle>Başvurum</PageTitle>
-<h1 class="giving-title">Başvurum</h1>
+<PageTitle>@(LR["Başvurum"].Value)</PageTitle>
+<h1 class="giving-title">@(LR["Başvurum"].Value)</h1>
 <div class="giving-panel">
-@if(profile is null){<p>Hesabınızla eşleşen gönüllü başvurusu bulunamadı. Koordinatörle iletişim kurun.</p>}
-else{<p><strong>Ad:</strong> @profile.Volunteer?.FirstName @profile.Volunteer?.LastName</p><p><strong>Yetkinlik:</strong> @profile.Skill</p><p><strong>Durum:</strong> @Label(profile.Status)</p><p>@profile.DecisionNote</p>}
+@if(profile is null){<p>@(LR["Hesabınızla eşleşen gönüllü başvurusu bulunamadı. Koordinatörle iletişim kurun."].Value)</p>}
+else{<p><strong>@(LR["Ad:"].Value)</strong> @profile.Volunteer?.FirstName @profile.Volunteer?.LastName</p><p><strong>@(LR["Yetkinlik:"].Value)</strong> @profile.Skill</p><p><strong>@(LR["Durum:"].Value)</strong> @Label(profile.Status)</p><p>@profile.DecisionNote</p>}
 </div>
 @code{
 private VolunteerProfile? profile;
 protected override async Task OnInitializedAsync(){var state=await Authentication.GetAuthenticationStateAsync();var roles=await Access.GetRolesAsync(state.User);if(roles?.Contains("Volunteer")!=true)return;var user=await Users.GetUserAsync(state.User);if(string.IsNullOrWhiteSpace(user?.Email))return;var email=user.Email.Trim().ToLowerInvariant();await using var db=await Factory.CreateDbContextAsync();profile=await db.VolunteerProfiles.AsNoTracking().Include(x=>x.Volunteer).SingleOrDefaultAsync(x=>x.Email==email);}
-private static string Label(ApplicationStatus x)=>x switch {ApplicationStatus.Draft=>"Taslak",ApplicationStatus.Review=>"İncelemede",ApplicationStatus.Approved=>"Onaylandı",ApplicationStatus.Active=>"Aktif",ApplicationStatus.Completed=>"Tamamlandı",ApplicationStatus.Rejected=>"Reddedildi",ApplicationStatus.Suspended=>"Askıda",_=>"Arşiv"};
+private string Label(ApplicationStatus x)=>x switch {ApplicationStatus.Draft=>LR["Taslak"].Value,ApplicationStatus.Review=>LR["İncelemede"].Value,ApplicationStatus.Approved=>LR["Onaylandı"].Value,ApplicationStatus.Active=>LR["Aktif"].Value,ApplicationStatus.Completed=>LR["Tamamlandı"].Value,ApplicationStatus.Rejected=>LR["Reddedildi"].Value,ApplicationStatus.Suspended=>LR["Askıda"].Value,_=>LR["Arşiv"].Value};
 }

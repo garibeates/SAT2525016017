@@ -18,7 +18,7 @@
             {
                 <div class="mb-3">
                     <label for="@InputId(property)"
-                           class="form-label">@Label(property)</label>
+                           class="form-label">@(LR[Label(property)].Value)</label>
                     @if (Options(property) is { } options)
                     {
                         <select id="@InputId(property)"
@@ -35,7 +35,7 @@
                             {
                                 <option value="@option.Value"
                                         selected="@(option.Value == PropertyInput.InputValue(item, property))">
-                                    @option.Label
+                                    @(property.Name == "Gender" ? LR[option.Label].Value : option.Label)
                                 </option>
                             }
                         </select>
@@ -87,13 +87,13 @@
             <button type="submit"
                     class="btn btn-@Operation.Color()"
                     disabled="@IsBusy">
-                @Operation.DisplaySymbolText()
+                @Operation.DisplaySymbolText(LR)
             </button>
             <button type="button"
                     class="btn btn-outline-@UIAction.Close.Color()"
                     disabled="@IsBusy"
                     @onclick="() => OnClose.InvokeAsync()">
-                @UIAction.Close.DisplaySymbolText()
+                @UIAction.Close.DisplaySymbolText(LR)
             </button>
         </div>
     </EditForm>

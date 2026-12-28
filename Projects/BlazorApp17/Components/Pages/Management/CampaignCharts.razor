@@ -2,13 +2,13 @@
 @attribute [Authorize(Roles=GivingService.Finance)]
 @attribute [NavMenuAuthorize("campaign-charts")]
 @inject IDbContextFactory<XDbContext> Factory
-<PageTitle>Kampanya grafikleri</PageTitle>
-<h1 class="giving-title">Kampanya grafikleri</h1>
-<div class="giving-panel"><p>Onaylı nakdi bağış tutarları (TL). Ayni bağışlar TL hesaplamasına dahil edilmez.</p>
-<button class="btn btn-outline-success mb-3" @onclick="Load">Yenile</button>
-<XTabControl Label="Grafik aracı">
-<XTabPage Key="chartjs" Title="Chart.js"><XChartJS Series="series" Type="ChartType.Bar" Title="Kampanya bazlı nakdi bağış"/></XTabPage>
-<XTabPage Key="scottplot" Title="ScottPlot"><XChartScottPlot Series="series" Type="ChartType.Bar" Title="Kampanya bazlı nakdi bağış"/></XTabPage>
+<PageTitle>@(LR["Kampanya grafikleri"].Value)</PageTitle>
+<h1 class="giving-title">@(LR["Kampanya grafikleri"].Value)</h1>
+<div class="giving-panel"><p>@(LR["Onaylı nakdi bağış tutarları (TL). Ayni bağışlar TL hesaplamasına dahil edilmez."].Value)</p>
+<button class="btn btn-outline-success mb-3" @onclick="Load">@(LR["Yenile"].Value)</button>
+<XTabControl Label="@(LR["Grafik aracı"].Value)">
+<XTabPage Key="chartjs" Title="Chart.js"><XChartJS Series="series" Type="ChartType.Bar" Title="@(LR["Kampanya bazlı nakdi bağış"].Value)"/></XTabPage>
+<XTabPage Key="scottplot" Title="ScottPlot"><XChartScottPlot Series="series" Type="ChartType.Bar" Title="@(LR["Kampanya bazlı nakdi bağış"].Value)"/></XTabPage>
 </XTabControl></div>
 @code {
     private IReadOnlyList<ChartSeries> series=[];
@@ -16,6 +16,6 @@
     private async Task Load(){await using var db=await Factory.CreateDbContextAsync();
         var campaigns=await db.Campaigns.AsNoTracking().OrderBy(x=>x.Name).ToListAsync();
         var totals=await db.Donations.Where(x=>x.Kind==DonationKind.Cash&&x.Status==DonationStatus.Approved).GroupBy(x=>x.CampaignId).Select(g=>new{Id=g.Key,Total=g.Sum(x=>x.Amount)}).ToDictionaryAsync(x=>x.Id,x=>x.Total);
-        series=[new ChartSeries{Name="Onaylı TL",Points=campaigns.Select(x=>new ChartPoint(x.Name,(double)totals.GetValueOrDefault(x.Id))).ToArray()}];
+        series=[new ChartSeries{Name=LR["Onaylı TL"].Value,Points=campaigns.Select(x=>new ChartPoint(x.Name,(double)totals.GetValueOrDefault(x.Id))).ToArray()}];
     }
 }

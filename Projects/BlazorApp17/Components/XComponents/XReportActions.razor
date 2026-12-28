@@ -5,9 +5,9 @@
 @inject IJSRuntime JS
 
 <div class="mb-2 d-flex gap-2">
-    <button class="btn btn-primary" disabled="@(busy || Disabled)" @onclick="Preview">Raporu göster</button>
-    <button class="btn btn-outline-primary" disabled="@(busy || Disabled)" @onclick="() => Download(true)">PDF indir</button>
-    <button class="btn btn-outline-primary" disabled="@(busy || Disabled)" @onclick="() => Download(false)">CSV indir</button>
+    <button class="btn btn-primary" disabled="@(busy || Disabled)" @onclick="Preview">@(LR["Raporu göster"].Value)</button>
+    <button class="btn btn-outline-primary" disabled="@(busy || Disabled)" @onclick="() => Download(true)">@(LR["PDF indir"].Value)</button>
+    <button class="btn btn-outline-primary" disabled="@(busy || Disabled)" @onclick="() => Download(false)">@(LR["CSV indir"].Value)</button>
 </div>
 @if (message is not null)
 {
@@ -82,7 +82,7 @@
         }
         catch (Exception)
         {
-            message = "Rapor oluşturulamadı. Seçimi ve bağlantıyı kontrol edin.";
+            message = LR["Rapor oluşturulamadı. Seçimi ve bağlantıyı kontrol edin."].Value;
         }
         finally
         {
