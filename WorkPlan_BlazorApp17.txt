@@ -135,8 +135,9 @@ UYGULAMA NOTLARI
 PROJEYE UYARLAMA
 VolunteerTeam/Volunteer: ortak bileşenler, doğrudan EF, API, modal, log, dosya, rapor; gönüllü işlemleri tek ana ekran, grafikler ayrı.
 Donor, Campaign, Donation, Receipt, Assignment, Participation, VolunteerProfile: alan modeli.
-Yerel port 5217, Docker A 8017, B 8018; DB: BlazorApp17 ve BlazorApp17B.
+Yerel port 5217, Docker A 8171, B 8172; DB: BlazorApp17 ve BlazorApp17B.
 Not: Yönergeler dağıtımda mevcut; tamamlanmış tarih canlı kontrol sonrasında işaretlenecektir.
 
 
 19.12.2026 15:43 - Dogrulama kaydi: daha onceki adimlarin kesin bitis saati bilinmediginden yukarida dogrulama saati kullanildi. Gercek tamamlanma zamanlari biliniyorsa duzenleyin. Acik testler [ ] olarak kaldi.
+

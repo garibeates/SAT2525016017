@@ -86,10 +86,10 @@ try {
     if ($LASTEXITCODE -ne 0) { throw 'Docker A/B servisleri baslatilamadi.' }
     & docker compose ps
     if ($LASTEXITCODE -ne 0) { throw 'Docker servis durumu okunamadi.' }
-    Write-Host 'A: http://localhost:8017' -ForegroundColor Green
-    Write-Host 'B: http://localhost:8018' -ForegroundColor Green
+    Write-Host 'A: http://localhost:8171' -ForegroundColor Green
+    Write-Host 'B: http://localhost:8172' -ForegroundColor Green
     $ready=$true
-    foreach($port in @(8017,8018)){
+    foreach($port in @(8171,8172)){
         $ok=$false
         for($attempt=0;$attempt -lt 8;$attempt++){
             try{
@@ -111,3 +111,4 @@ try {
     $env:BLAZOR17_B_CONNECTION=$oldB
     Remove-Variable connection,source,dockerA,dockerB -ErrorAction SilentlyContinue
 }
+

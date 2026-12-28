@@ -1,4 +1,4 @@
-name: "blazorapp17"
+﻿name: "blazorapp17"
 x-site: &site
   image: "blazorapp17:local"
   restart: unless-stopped
@@ -14,7 +14,7 @@ services:
     <<: *site
     container_name: blazorapp17-A
     ports:
-      - "127.0.0.1:8017:8080"
+      - "127.0.0.1:8171:8080"
     volumes:
       - ../../Files/BlazorApp17A:/app/Files
     environment:
@@ -26,7 +26,7 @@ services:
     <<: *site
     container_name: blazorapp17-B
     ports:
-      - "127.0.0.1:8018:8080"
+      - "127.0.0.1:8172:8080"
     volumes:
       - ../../Files/BlazorApp17B:/app/Files
     environment:
@@ -34,3 +34,4 @@ services:
       Site__Name: "BlazorApp17-B"
       Site__Suffix: "B"
       ConnectionStrings__DefaultConnection: "${BLAZOR17_B_CONNECTION:?Run Docker_Baslat.ps1}"
+
