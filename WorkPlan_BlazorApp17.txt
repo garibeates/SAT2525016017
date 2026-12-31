@@ -141,3 +141,11 @@ Not: Yönergeler dağıtımda mevcut; tamamlanmış tarih canlı kontrol sonras�
 
 19.12.2026 15:43 - Dogrulama kaydi: daha onceki adimlarin kesin bitis saati bilinmediginden yukarida dogrulama saati kullanildi. Gercek tamamlanma zamanlari biliniyorsa duzenleyin. Acik testler [ ] olarak kaldi.
 
+
+31.12.2026 - GUNCEL DOGRULAMA
+- Docker A (8171) ve B (8172) HTTP acilis testi basarili.
+- Dogrudan Entity Framework Core kayit testi basarili.
+- API uzerinden veritabanina kayit testi basarili.
+- Yonerge 16 SHRINK, BACKUP, VERIFYONLY, RESTORE ve CHECKDB testleri basarili.
+- Guncel SQL semasi: 19 tablo, 7 Identity tablosu, 14 yabanci anahtar.
+- Veritabani iliski diyagrami PDF olarak hazirlandi.
