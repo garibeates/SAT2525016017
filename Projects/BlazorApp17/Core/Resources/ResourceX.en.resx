@@ -237,4 +237,31 @@
   <data name="Previous" xml:space="preserve"><value>Previous page</value></data>
   <data name="Next" xml:space="preserve"><value>Next page</value></data>
   <data name="Last" xml:space="preserve"><value>Last page</value></data>
+
+  <data name="EfVolunteers" xml:space="preserve"><value>EF - Volunteers</value></data>
+  <data name="EfTeams" xml:space="preserve"><value>EF - Teams</value></data>
+  <data name="EfDirect" xml:space="preserve"><value>Direct Entity Framework Core (LINQ / SaveChangesAsync)</value></data>
+  <data name="EfChooseTeam" xml:space="preserve"><value>Select team</value></data>
+  <data name="EfTeamId" xml:space="preserve"><value>Team Id</value></data>
+  <data name="EfSaved" xml:space="preserve"><value>EF record operation completed. Id: {0}</value></data>
+  <data name="EfReloadFailed" xml:space="preserve"><value>Record saved; list could not be refreshed.</value></data>
+  <data name="EfDbError" xml:space="preserve"><value>Save failed. Check related records and fields.</value></data>
+  <data name="EfSaveError" xml:space="preserve"><value>Save failed. Check fields and connection.</value></data>
+  <data name="EfRecordCount" xml:space="preserve"><value>{0} records</value></data>
+  <data name="ApiPending" xml:space="preserve"><value>Save or cancel the pending API change first.</value></data>
+  <data name="ApiAccess" xml:space="preserve"><value>Data access: API (HTTP / EF Core)</value></data>
+  <data name="ApiDirectSave" xml:space="preserve"><value>In API mode, saving the form is sufficient.</value></data>
+  <data name="Yeni" xml:space="preserve"><value>New</value></data>
+  <data name="Sil" xml:space="preserve"><value>Delete</value></data>
+  <data name="Güncelle" xml:space="preserve"><value>Update</value></data>
+  <data name="Filtre" xml:space="preserve"><value>Filter</value></data>
+  <data name="Filtre alanı" xml:space="preserve"><value>Filter field</value></data>
+  <data name="Filtre değeri" xml:space="preserve"><value>Filter value</value></data>
+  <data name="Sıralama" xml:space="preserve"><value>Sort</value></data>
+  <data name="Sıralama yönü" xml:space="preserve"><value>Sort direction</value></data>
+  <data name="Artan" xml:space="preserve"><value>Ascending</value></data>
+  <data name="Azalan" xml:space="preserve"><value>Descending</value></data>
+  <data name="Önceki" xml:space="preserve"><value>Previous</value></data>
+  <data name="Sonraki" xml:space="preserve"><value>Next</value></data>
+  <data name="ApiCancelPending" xml:space="preserve"><value>Discard pending change and refresh</value></data>
 </root>

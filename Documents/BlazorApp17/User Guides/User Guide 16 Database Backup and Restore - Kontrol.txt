@@ -1,0 +1,12 @@
+﻿Yönerge 16 kontrolü (BlazorApp17 / 2525016017)
+Önce hedef uygulamaları ve SQL sorgu pencerelerini kapat, mssql_1445 açık kalsın.
+docker stop blazorapp17-A blazorapp17-B
+powershell -NoProfile -ExecutionPolicy Bypass -File "Projects\BlazorApp17\Veritabani_Bakim.ps1"
+Onay: BlazorApp17, sonra RESTORE. Betik yeni yedek alır; eski yedekten geri dönmez.
+Data SHRINK ve log SHRINK ayrı, FULL BACKUP + VERIFYONLY, yedeği indir/yükle, TestTable 1/2/3, RESTORE, CHECKDB ve TestTable yok / ONLINE MULTI_USER kontrolü.
+Backups/BlazorApp17 altında .bak ve Yonerge16_*.txt oluşur; bunlar gerçek çalışma çıktılarıdır, GitHub'a eklenmez.
+Örnek BlazorApp00 için: docker stop blazorapp00-A blazorapp00-B
+powershell -NoProfile -ExecutionPolicy Bypass -File "Projects\BlazorApp17\Veritabani_Bakim.ps1" -Database BlazorApp
+Onay: BlazorApp, sonra RESTORE. Veritabanı BlazorApp yoksa betik DURUR; başka bir veritabanına uygulamaz.
+UYARI: Geri yükleme son yedekten sonraki değişikliklerin üzerine yazar. Sadece kendi okul/test veritabanında ve açık onayla çalıştır.
+

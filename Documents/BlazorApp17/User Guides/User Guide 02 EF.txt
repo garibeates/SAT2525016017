@@ -1,2 +1,8 @@
-Yönerge 02 — Entity Framework
-Gönüllü yönetimi ve ekipler ana sayfalarında liste, filtre, sıralama, sayfalama ve CRUD kullanılır. SaveChangesAsync ve ilişkiler XDbContext içinde çalışır. Basit veya ayrı EF ekranı kullanılmaz.
+EF — Entity Framework Core ekranları (BlazorApp17)
+SystemAdmin (sa) ile giriş yapıp EF menüsünden EF Gönüllüler veya EF Ekipler sayfasını aç.
+EF ekranlarında XDbContext, EFFilter, EFSort, EFPager, EFTable kullanılır. Filtre alanını seç, tek değer gir ve Listele. Sıralama ve sayfa boyutunu değiştir.
+Yeni, Güncelle, Sil ile formu aç; formdaki Kaydet veya Sil doğrudan EF Core SaveChangesAsync çalıştırır. Kaydetmeden Vazgeç veri değiştirmez. Bağlı kayıtları olan ekip/gönüllü silinmez.
+A: http://localhost:8171/ef_volunteers ve /ef_volunteerteams
+B: http://localhost:8172/ef_volunteers ve /ef_volunteerteams
+Yerel: http://localhost:5217/ef_volunteers ve /ef_volunteerteams
+Test: geçici bir ekip ve gönüllü ekle; ID ile filtrele; güncelle; gönüllüyü, sonra ekip kaydını sil. Aynı sitedeki DB Architecture listesinde de kontrol et.

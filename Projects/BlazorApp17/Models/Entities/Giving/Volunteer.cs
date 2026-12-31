@@ -10,7 +10,9 @@ public class Volunteer : BaseEntityCreated, IBaseEntity, IBaseEntityFirstAndLast
     [Required(ErrorMessage = "Gönüllü adı zorunludur.")]
     [StringLength(50, MinimumLength = 1, ErrorMessage = "Gönüllü adı 1-50 karakter olmalıdır.")]
     public string? FirstName { get; set; }
+    [StringLength(50)]
     public string? LastName { get; set; }
+    [Range(0, 1)]
     public byte Gender { get; set; }
 
     [Required(ErrorMessage = "Ekip seçimi zorunludur.")]

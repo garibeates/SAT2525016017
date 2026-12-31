@@ -14,7 +14,7 @@ namespace DbProviders;
 // Yalnız EF Core: filtre, sıralama ve sayfalama SQL Server'a LINQ olarak gönderilir.
 // Ortak XFilter/XSort/XPager/XTable bileşenleri aynı DbModel arayüzünü kullanır.
 public sealed class DbProvider<T>(IDbContextFactory<XDbContext> factory,
-    LogService log, AuthenticationStateProvider authentication) : IDbProvider<T> where T : class
+    LogService log, AuthenticationStateProvider authentication, Microsoft.AspNetCore.Http.IHttpContextAccessor httpContext) : IDbProvider<T> where T : class
 {
     public async Task GetItemsAsync(IDbModel<T> model)
     {
@@ -109,17 +109,23 @@ public sealed class DbProvider<T>(IDbContextFactory<XDbContext> factory,
         try
         {
             var changes=model.Items.Where(x=>x.Operation.HasValue).ToArray();
-            string by="Yönetici";
+            string by=httpContext.HttpContext?.User.Identity?.Name ?? "Yönetici";
             try{by=(await authentication.GetAuthenticationStateAsync()).User.Identity?.Name??by;}catch{}
             await using var db=await factory.CreateDbContextAsync();
             await using var tx=await db.Database.BeginTransactionAsync();
+            var persisted = new List<(IBaseEntity Source, IBaseEntity Saved)>();
             foreach(var change in changes)
             {
-                if(change.Item is Volunteer v)await SaveVolunteer(db,v,change.Operation!.Value,by);
-                else if(change.Item is VolunteerTeam t)await SaveTeam(db,t,change.Operation!.Value,by);
+                if(change.Item is Volunteer v)
+                    persisted.Add((v, await SaveVolunteer(db,v,change.Operation!.Value,by)));
+                else if(change.Item is VolunteerTeam t)
+                    persisted.Add((t, await SaveTeam(db,t,change.Operation!.Value,by)));
                 else throw new InvalidOperationException("Bu veri türü düzenlenemez.");
             }
             await db.SaveChangesAsync();await tx.CommitAsync();
+            // SQL IDENTITY values are available after SaveChanges. Return them to the API
+            // only after commit; failed inserts must not acquire a successful identity.
+            foreach (var pair in persisted) pair.Source.Id = pair.Saved.Id;
             model.Items.Clear();
             await log.WriteAsync("Kaydet",$"{typeof(T).Name}: {changes.Length} kayıt",category:typeof(T).Name);
             try {await ReadAsync(model);model.Message=$"{changes.Length} işlem veritabanına kaydedildi.";}
@@ -131,30 +137,40 @@ public sealed class DbProvider<T>(IDbContextFactory<XDbContext> factory,
         catch{model.IsError=true;model.Message="Kayıt yapılamadı.";}
         finally{model.IsBusy=false;}
     }
-    private static async Task SaveVolunteer(XDbContext db,Volunteer item,Operation op,string by)
+    private static async Task<Volunteer> SaveVolunteer(XDbContext db,Volunteer item,Operation op,string by)
     {
         if(op==Operation.Delete)
         {
             var row=await db.Volunteers.FindAsync(item.Id)??throw new InvalidOperationException("Gönüllü bulunamadı.");
-            db.Volunteers.Remove(row);return;
+            db.Volunteers.Remove(row);return row;
         }
         Validator.ValidateObject(item,new ValidationContext(item),true);
         if(item.Gender>1||!await db.VolunteerTeams.AnyAsync(x=>x.Id==item.VolunteerTeamId))throw new InvalidOperationException("Geçerli cinsiyet ve ekip seçin.");
         if(op==Operation.Insert)
-            db.Volunteers.Add(new Volunteer{FirstName=item.FirstName,LastName=item.LastName,Gender=item.Gender,VolunteerTeamId=item.VolunteerTeamId,CreatedBy=by,CreatedDateTime=DateTime.Now});
+        {
+            var row = new Volunteer{FirstName=item.FirstName,LastName=item.LastName,Gender=item.Gender,VolunteerTeamId=item.VolunteerTeamId,CreatedBy=by,CreatedDateTime=DateTime.Now};
+            db.Volunteers.Add(row);
+            return row;
+        }
         else if(op==Operation.Update)
         {
             var row=await db.Volunteers.FindAsync(item.Id)??throw new InvalidOperationException("Gönüllü bulunamadı.");
             row.FirstName=item.FirstName;row.LastName=item.LastName;row.Gender=item.Gender;row.VolunteerTeamId=item.VolunteerTeamId;
+            return row;
         }
         else throw new InvalidOperationException("Geçersiz işlem.");
     }
-    private static async Task SaveTeam(XDbContext db,VolunteerTeam item,Operation op,string by)
+    private static async Task<VolunteerTeam> SaveTeam(XDbContext db,VolunteerTeam item,Operation op,string by)
     {
-        if(op==Operation.Delete){var row=await db.VolunteerTeams.FindAsync(item.Id)??throw new InvalidOperationException("Ekip bulunamadı.");db.VolunteerTeams.Remove(row);return;}
+        if(op==Operation.Delete){var row=await db.VolunteerTeams.FindAsync(item.Id)??throw new InvalidOperationException("Ekip bulunamadı.");db.VolunteerTeams.Remove(row);return row;}
         Validator.ValidateObject(item,new ValidationContext(item),true);
-        if(op==Operation.Insert)db.VolunteerTeams.Add(new VolunteerTeam{Name=item.Name,CreatedBy=by,CreatedDateTime=DateTime.Now});
-        else if(op==Operation.Update){var row=await db.VolunteerTeams.FindAsync(item.Id)??throw new InvalidOperationException("Ekip bulunamadı.");row.Name=item.Name;}
+        if(op==Operation.Insert)
+        {
+            var row = new VolunteerTeam{Name=item.Name,CreatedBy=by,CreatedDateTime=DateTime.Now};
+            db.VolunteerTeams.Add(row);
+            return row;
+        }
+        else if(op==Operation.Update){var row=await db.VolunteerTeams.FindAsync(item.Id)??throw new InvalidOperationException("Ekip bulunamadı.");row.Name=item.Name;return row;}
         else throw new InvalidOperationException("Geçersiz işlem.");
     }
 }

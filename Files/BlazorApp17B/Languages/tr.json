@@ -49,5 +49,6 @@
     "Color":  "Renk",
     "Symbol":  "Sembol",
     "Localization.Key":  "Yerelleştirme anahtarı",
-    "Localization.Value":  "Yerelleştirme değeri"
+    "Localization.Value":  "Yerelleştirme değeri",
+    "EF":  "EF"
 }

@@ -96,9 +96,16 @@ public abstract class EntityApiController<TEntity, TInput, TRow>(
 
     private async Task<ActionResult<ApiResult>> SaveModel(DbModel<TEntity> model)
     {
+        var changes = model.Items.Where(row => row.Operation.HasValue).ToArray();
+        if (changes.Length == 0)
+            return BadRequest(new ApiResult("Kaydedilecek işlem bulunamadı."));
         await provider.SetItemsAsync(model);
-        return model.IsError
-            ? BadRequest(new ApiResult("Kayıt yapılamadı."))
-            : Ok(new ApiResult("Kayıt işlemleri kaydedildi."));
+        if (model.IsError)
+            return BadRequest(new ApiResult(model.Message ?? "Kayıt yapılamadı."));
+        // DbProvider assigns the SQL-generated identity after the transaction commits.
+        return Ok(new ApiResult(model.Message ?? "Kayıt işlemleri kaydedildi.")
+        {
+            Ids = changes.Select(row => row.Item.Id).ToArray()
+        });
     }
 }

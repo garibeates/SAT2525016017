@@ -237,4 +237,31 @@
   <data name="Previous" xml:space="preserve"><value>Önceki sayfa</value></data>
   <data name="Next" xml:space="preserve"><value>Sonraki sayfa</value></data>
   <data name="Last" xml:space="preserve"><value>Son sayfa</value></data>
+
+  <data name="EfVolunteers" xml:space="preserve"><value>EF - Gönüllüler</value></data>
+  <data name="EfTeams" xml:space="preserve"><value>EF - Ekipler</value></data>
+  <data name="EfDirect" xml:space="preserve"><value>Doğrudan Entity Framework Core (LINQ / SaveChangesAsync)</value></data>
+  <data name="EfChooseTeam" xml:space="preserve"><value>Ekip seçin</value></data>
+  <data name="EfTeamId" xml:space="preserve"><value>Ekip Id</value></data>
+  <data name="EfSaved" xml:space="preserve"><value>EF kayıt işlemi tamamlandı. Id: {0}</value></data>
+  <data name="EfReloadFailed" xml:space="preserve"><value>Kayıt tamamlandı; liste yenilenemedi.</value></data>
+  <data name="EfDbError" xml:space="preserve"><value>Kayıt yapılamadı. Bağlı kayıtları ve alanları kontrol edin.</value></data>
+  <data name="EfSaveError" xml:space="preserve"><value>Kayıt yapılamadı. Alanları ve bağlantıyı kontrol edin.</value></data>
+  <data name="EfRecordCount" xml:space="preserve"><value>{0} kayıt</value></data>
+  <data name="ApiPending" xml:space="preserve"><value>Önce bekleyen API işlemini kaydedin veya iptal edin.</value></data>
+  <data name="ApiAccess" xml:space="preserve"><value>Veri erişimi: API (HTTP / EF Core)</value></data>
+  <data name="ApiDirectSave" xml:space="preserve"><value>API modunda formdan kaydetmek yeterlidir.</value></data>
+  <data name="Yeni" xml:space="preserve"><value>Yeni</value></data>
+  <data name="Sil" xml:space="preserve"><value>Sil</value></data>
+  <data name="Güncelle" xml:space="preserve"><value>Güncelle</value></data>
+  <data name="Filtre" xml:space="preserve"><value>Filtre</value></data>
+  <data name="Filtre alanı" xml:space="preserve"><value>Filtre alanı</value></data>
+  <data name="Filtre değeri" xml:space="preserve"><value>Filtre değeri</value></data>
+  <data name="Sıralama" xml:space="preserve"><value>Sıralama</value></data>
+  <data name="Sıralama yönü" xml:space="preserve"><value>Sıralama yönü</value></data>
+  <data name="Artan" xml:space="preserve"><value>Artan</value></data>
+  <data name="Azalan" xml:space="preserve"><value>Azalan</value></data>
+  <data name="Önceki" xml:space="preserve"><value>Önceki</value></data>
+  <data name="Sonraki" xml:space="preserve"><value>Sonraki</value></data>
+  <data name="ApiCancelPending" xml:space="preserve"><value>Bekleyen işlemi bırak ve listeyi yenile</value></data>
 </root>

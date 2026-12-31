@@ -36,7 +36,9 @@ public sealed class ApiService(IHttpClientFactory factory, IConfiguration config
             if (response.StatusCode == System.Net.HttpStatusCode.Forbidden)
                 throw new UnauthorizedAccessException("API erişim yetkisi bulunmuyor.");
 
-            var message = $"API yanıtı: {(int)response.StatusCode}.";
+            var message = $"API yanıtı: {(int)response.StatusCode}. ({requestAddress.AbsolutePath})";
+            if (response.StatusCode == System.Net.HttpStatusCode.NotFound)
+                message += " Kayıt veya API adresi bulunamadı; aynı A/B sitesini ve kayıt kimliğini kontrol edin.";
             if ((int)response.StatusCode is >= 300 and < 400
                 && response.Headers.Location is { } location)
             {
@@ -62,6 +64,24 @@ public sealed class ApiService(IHttpClientFactory factory, IConfiguration config
                 }
             }
 
+            if (response.StatusCode == System.Net.HttpStatusCode.BadRequest
+                && response.Content.Headers.ContentType?.MediaType == "application/problem+json")
+            {
+                try
+                {
+                    var problem = await response.Content.ReadFromJsonAsync<System.Text.Json.JsonElement>(cancellationToken: token);
+                    if (problem.TryGetProperty("errors", out var errors) && errors.ValueKind == System.Text.Json.JsonValueKind.Object)
+                    {
+                        var details = errors.EnumerateObject()
+                            .Where(field => field.Value.ValueKind == System.Text.Json.JsonValueKind.Array)
+                            .SelectMany(field => field.Value.EnumerateArray())
+                            .Where(value => value.ValueKind == System.Text.Json.JsonValueKind.String)
+                            .Select(value => value.GetString()).Take(5);
+                        message += " " + string.Join(" | ", details);
+                    }
+                }
+                catch (System.Text.Json.JsonException) { }
+            }
             throw new HttpRequestException(message, null, response.StatusCode);
         }
 

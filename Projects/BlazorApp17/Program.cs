@@ -113,6 +113,7 @@ builder.Services.AddScoped<ApiServices.ApiService>();
 builder.Services.AddSingleton<ApiServices.VolunteerApiDefinition>();
 builder.Services.AddScoped<ApiServices.VolunteerApiService>();
 builder.Services.AddControllers();
+builder.Services.AddHttpContextAccessor();
 
 builder.Services.AddSingleton<FileStorage.FileUploadStore>();
 builder.Services.AddScoped<FileStorage.UploadFileService>();
@@ -131,6 +132,9 @@ builder.Services.AddSingleton<Reports.DonationReport>();
 // Aynı tarayıcıda iki sitenin oturum çerezleri birbirinin üzerine yazılmaz.
 var siteSuffix = builder.Configuration["Site:Suffix"] ?? "";
 var applicationName = $"{builder.Environment.ApplicationName}{siteSuffix}";
+// Cookies are host-scoped, not port-scoped: local 5217 and Docker A 8171
+// must not overwrite each other's Identity and antiforgery cookies.
+var cookieNamePrefix = builder.Environment.IsDevelopment() ? $"{applicationName}.Local" : applicationName;
 foreach (var scheme in new[]
 {
     IdentityConstants.ApplicationScheme,
@@ -141,13 +145,13 @@ foreach (var scheme in new[]
 {
     builder.Services.Configure<CookieAuthenticationOptions>(scheme, options =>
     {
-        options.Cookie.Name = $"{applicationName}.{scheme}";
+        options.Cookie.Name = $"{cookieNamePrefix}.{scheme}";
     });
 }
 
 builder.Services.AddAntiforgery(options =>
 {
-    options.Cookie.Name = $"{applicationName}.Antiforgery";
+    options.Cookie.Name = $"{cookieNamePrefix}.Antiforgery";
 });
 var dataProtection = builder.Services.AddDataProtection().SetApplicationName(applicationName);
 var keyPath = builder.Configuration["DataProtection:KeyPath"];

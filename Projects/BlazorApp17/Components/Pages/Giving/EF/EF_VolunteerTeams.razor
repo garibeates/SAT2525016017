@@ -1,0 +1,36 @@
+@page "/ef_volunteerteams"
+@attribute [Microsoft.AspNetCore.Authorization.Authorize(Roles="SystemAdmin")]
+@attribute [NavMenuAuthorize("ef_volunteerteams")]
+@using BlazorApp17.Components.EFComponents
+@using Entities
+@using EFClasses
+
+<PageTitle>@LR["EfTeams"]</PageTitle>
+<h1>@LR["EfTeams"]</h1>
+<p class="text-muted">@LR["EfDirect"]</p>
+<EFFilter TItem="VolunteerTeam" Model="model" OnChanged="LoadAsync" />
+<EFSort TItem="VolunteerTeam" Model="model" OnChanged="LoadAsync" />
+<EFPager TItem="VolunteerTeam" Model="model" OnChanged="LoadAsync" />
+<EFTable @ref="table" TItem="VolunteerTeam" Model="model" OnStateChanged="Refresh">
+    <EditFields Context="entity">
+        <label class="form-label">@LR["Ekip Adı"]</label>
+        <InputText class="form-control" @bind-Value="entity.Name" />
+    </EditFields>
+</EFTable>
+
+@code {
+    private EFModel<VolunteerTeam> model = default!;
+    private EFTable<VolunteerTeam>? table;
+    protected override void OnInitialized()
+    {
+        model = new() { Columns =
+        [
+            new(nameof(VolunteerTeam.Id), "Id"),
+            new(nameof(VolunteerTeam.Name), LR["Ekip Adı"].Value, Editable: true),
+            new(nameof(VolunteerTeam.CreatedBy), LR["Oluşturan"].Value),
+            new(nameof(VolunteerTeam.CreatedDateTime), LR["Oluşturulma zamanı"].Value, Filterable: false)
+        ] };
+    }
+    private Task LoadAsync() => table?.ReloadAsync() ?? Task.CompletedTask;
+    private void Refresh() => StateHasChanged();
+}

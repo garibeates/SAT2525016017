@@ -32,6 +32,12 @@ public abstract class EntityApiService<TEntity, TInput, TRow>(
         }
         catch (Exception ex)
         {
+            if (!model.HasChanges)
+            {
+                model.Items.Clear();
+                model.Pagination.TotalPageCount = 0;
+                model.Pagination.TotalRecordCount = 0;
+            }
             model.IsError = true;
             model.Message = ex.Message;
         }
@@ -52,6 +58,7 @@ public abstract class EntityApiService<TEntity, TInput, TRow>(
         model.IsError = false;
         model.Message = null;
         var saved = false;
+        int[] savedIds = [];
         try
         {
             await authorization.RequireAdministratorAsync();
@@ -62,16 +69,52 @@ public abstract class EntityApiService<TEntity, TInput, TRow>(
 
             var result = await api.PostAsync<ApiResult>(definition.Route + "/batch", changes);
             saved = true;
-            // Kaydedilen eklemeler, yenileme hatasında tekrar gönderilmez.
+            savedIds = result.Ids;
+            // A confirmed HTTP response must not be sent twice, even if the reload fails.
             model.Items.Clear();
+            if (savedIds.Length != changes.Length || savedIds.Any(id => id <= 0))
+                throw new InvalidOperationException("API kayıt kimliklerini döndürmedi.");
+            var changedIds = changes.Select((change, i) => new { change.Operation, Id = savedIds[i] })
+                .Where(row => row.Operation != Operation.Delete).Select(row => row.Id).ToArray();
+            // Verify INSERT/UPDATE with an independent GET request against the same API.
+            foreach (var id in changedIds)
+            {
+                var row = await api.GetAsync<TRow>(definition.Route + "/" + id);
+                if (definition.EntityFromRow(row).Id != id)
+                    throw new InvalidOperationException($"API kaydı doğrulanamadı: Id {id}.");
+            }
+            foreach (var deleted in changes.Select((change, i) => new { change.Operation, Id = savedIds[i] })
+                         .Where(row => row.Operation == Operation.Delete))
+            {
+                try
+                {
+                    await api.GetAsync<TRow>(definition.Route + "/" + deleted.Id);
+                    throw new InvalidOperationException($"Silinen kayit hala okunuyor: Id {deleted.Id}.");
+                }
+                catch (HttpRequestException ex) when (ex.StatusCode == System.Net.HttpStatusCode.NotFound) { }
+            }
+            if (changes.Any(change => change.Operation == Operation.Insert))
+            {
+                // An old ID/name filter or page must not hide the newly saved row.
+                model.Where.Clear();
+                model.Pagination.PageNumber = 1;
+                model.Pagination.OrderBy = "Id DESC";
+            }
             await ReadAsync(model);
-            model.Message = result.Message;
+            if (changedIds.Length == 1 && !model.Items.Any(row => row.Item.Id == changedIds[0]))
+            {
+                model.Where.Clear();
+                model.Where["Id"] = changedIds[0].ToString(System.Globalization.CultureInfo.InvariantCulture);
+                model.Pagination.PageNumber = 1;
+                await ReadAsync(model);
+            }
+            model.Message = $"API: {result.Message} Id: {string.Join(", ", savedIds)}";
         }
         catch (Exception ex)
         {
             model.IsError = true;
             model.Message = saved
-                ? "Kayıt tamamlandı; liste yenilenemedi. Listeyi yeniden yükleyin. " + ex.Message
+                ? $"API kaydı tamamlandı (Id: {string.Join(", ", savedIds)}); doğrulama/liste yenileme başarısız. Tekrar eklemeyin; listeyi yenileyin. " + ex.Message
                 : ex.Message;
         }
         finally

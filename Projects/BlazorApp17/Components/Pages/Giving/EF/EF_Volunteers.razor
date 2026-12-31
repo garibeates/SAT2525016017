@@ -1,0 +1,72 @@
+@page "/ef_volunteers"
+@attribute [Microsoft.AspNetCore.Authorization.Authorize(Roles="SystemAdmin")]
+@attribute [NavMenuAuthorize("ef_volunteers")]
+@using BlazorApp17.Components.EFComponents
+@using DbContexts
+@using Entities
+@using EFClasses
+@using Microsoft.EntityFrameworkCore
+@inject IDbContextFactory<XDbContext> Factory
+
+<PageTitle>@LR["EfVolunteers"]</PageTitle>
+<h1>@LR["EfVolunteers"]</h1>
+<p class="text-muted">@LR["EfDirect"]</p>
+<EFFilter TItem="Volunteer" Model="model" OnChanged="LoadAsync" />
+<EFSort TItem="Volunteer" Model="model" OnChanged="LoadAsync" />
+<EFPager TItem="Volunteer" Model="model" OnChanged="LoadAsync" />
+<EFTable @ref="table" TItem="Volunteer" Model="model" OnStateChanged="Refresh"
+         Include="IncludeTeam" BeforeEdit="LoadTeamsAsync">
+    <EditFields Context="entity">
+        <div class="row g-2">
+            <div class="col-md-3"><label class="form-label">@LR["Ad"]</label><InputText class="form-control" @bind-Value="entity.FirstName" /></div>
+            <div class="col-md-3"><label class="form-label">@LR["Soyad"]</label><InputText class="form-control" @bind-Value="entity.LastName" /></div>
+            <div class="col-md-3">
+                <label class="form-label">@LR["Cinsiyet"]</label>
+                <InputSelect TValue="byte" class="form-select" @bind-Value="entity.Gender">
+                    <option value="0">@LR["Erkek"]</option>
+                    <option value="1">@LR["Kadın"]</option>
+                </InputSelect>
+            </div>
+            <div class="col-md-3">
+                <label class="form-label">@LR["Ekip"]</label>
+                <InputSelect TValue="int?" class="form-select" @bind-Value="entity.VolunteerTeamId">
+                    <option value="">@LR["EfChooseTeam"]</option>
+                    @foreach (var team in teams)
+                    {
+                        <option value="@team.Id">@team.Name</option>
+                    }
+                </InputSelect>
+            </div>
+        </div>
+    </EditFields>
+</EFTable>
+
+@code {
+    private EFModel<Volunteer> model = default!;
+    private EFTable<Volunteer>? table;
+    private VolunteerTeam[] teams = [];
+
+    protected override void OnInitialized()
+    {
+        model = new() { Columns =
+        [
+            new(nameof(Volunteer.Id), "Id"),
+            new(nameof(Volunteer.FirstName), LR["Ad"].Value, Editable: true),
+            new(nameof(Volunteer.LastName), LR["Soyad"].Value, Editable: true),
+            new(nameof(Volunteer.Gender), LR["Cinsiyet"].Value, Editable: true, Filterable: false,
+                Display: row => row.Gender == 0 ? LR["Erkek"].Value : LR["Kadın"].Value),
+            new(nameof(Volunteer.VolunteerTeamId), LR["EfTeamId"].Value, Editable: true),
+            new("VolunteerTeam.Name", LR["Ekip"].Value, Filterable: false),
+            new(nameof(Volunteer.CreatedBy), LR["Oluşturan"].Value),
+            new(nameof(Volunteer.CreatedDateTime), LR["Oluşturulma zamanı"].Value, Filterable: false)
+        ] };
+    }
+    private static IQueryable<Volunteer> IncludeTeam(IQueryable<Volunteer> query) => query.Include(row => row.VolunteerTeam);
+    private async Task LoadTeamsAsync()
+    {
+        await using var db = await Factory.CreateDbContextAsync();
+        teams = await db.VolunteerTeams.AsNoTracking().OrderBy(row => row.Name).ThenBy(row => row.Id).ToArrayAsync();
+    }
+    private Task LoadAsync() => table?.ReloadAsync() ?? Task.CompletedTask;
+    private void Refresh() => StateHasChanged();
+}

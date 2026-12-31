@@ -49,5 +49,6 @@
     "Color":  "Color",
     "Symbol":  "Symbol",
     "Localization.Key":  "Localization key",
-    "Localization.Value":  "Localization value"
+    "Localization.Value":  "Localization value",
+    "EF":  "EF"
 }

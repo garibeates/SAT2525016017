@@ -3,7 +3,10 @@ using Enums;
 
 namespace ApiServices;
 
-public sealed record ApiResult(string Message);
+public sealed record ApiResult(string Message)
+{
+    public int[] Ids { get; init; } = [];
+}
 
 public sealed class ApiQuery
 {

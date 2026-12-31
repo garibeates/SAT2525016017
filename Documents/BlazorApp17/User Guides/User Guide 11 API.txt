@@ -1,2 +1,6 @@
-Yönerge 11 — API
-Gönüllüler ekranında API üzerinden işlem yap kutusunu işaretleyin: sorgu, yeni, güncelle ve sil işlemleri aynı ekrandan çalışır. Yönetici rolü gerekir. Kutuyu kaldırırsanız EF üzerinden doğrudan veri erişimi olur.
+DB Architecture ve API — BlazorApp17
+/volunteers ekranında API kutusu kapalıyken modal form değişikliği tabloya hazırlar; tablodaki Kaydet veritabanına toplu gönderir.
+API kutusu açıkken formdaki Kaydet/Sil onayından sonra API /api/volunteers/batch çağrısı otomatik yapılır. İkinci kez tablo Kaydet gerekmez.
+HTTP sunucusu EF Core ile SQL transaction kaydını tamamlar ve gerçek Id döndürür. API istemcisi ekleme/güncellemeyi GET /api/volunteers/{id} ile doğrular, listeyi yeniden okur. Eski filtre yeni satırı gizlemesin diye ekleme sonrası filtre temizlenir, Id azalan sıralama seçilir.
+Test: sa ile gir; API kutusunu aç; Yeni > API17Test, soyad, cinsiyet ve ekip seç; formdaki işlem düğmesine bas. API mesajında Id görünmeli. Yeni Id ile filtrele, güncelle, sil. Aynı kayıt API kapalıyken ve EF ekranında da görülmeli; A'daki deneme B'ye geçmemeli.
+Hata varsa ekrandaki tam mesaj ve docker logs blazorapp17-A --tail 100 çıktısını not et (parola/çerez paylaşma).

@@ -23,8 +23,16 @@
 
 @* Kayıt listesi ve tablo işlemleri *@
 <div class="d-flex flex-wrap align-items-center gap-3 my-3">
-    <label><input type="checkbox" @bind="useApi" @bind:after="LoadAsync" disabled="@(dbModel.IsBusy || dbModel.HasChanges)" /> @(LR["API üzerinden işlem yap"].Value)</label>
-    <span class="text-muted">@(LR["Veri erişimi: Entity Framework Core"].Value)</span>
+    <label><input type="checkbox" @bind="useApi" @bind:after="SwitchAccessAsync" disabled="@(dbModel.IsBusy || dbModel.HasChanges)" /> @(LR["API üzerinden işlem yap"].Value)</label>
+    <span class="text-muted">@(useApi ? LR["ApiAccess"].Value : LR["Veri erişimi: Entity Framework Core"].Value)</span>
+    @if (useApi)
+    {
+        <span class="small text-primary">@LR["ApiDirectSave"]</span>
+        @if (dbModel.HasChanges)
+        {
+            <button class="btn btn-sm btn-outline-secondary" disabled="@dbModel.IsBusy" @onclick="LoadAsync">@LR["ApiCancelPending"]</button>
+        }
+    }
 </div>
 <XReportActions TRow="VolunteerReportRow" Report="Report" ReadRows="Selected" FileName="gonulluler"
                 Disabled="@(dbModel.IsBusy || dbModel.HasChanges || !dbModel.HasSelection)" />
@@ -125,8 +133,33 @@
         }
     }
 
+    private async Task SwitchAccessAsync()
+    {
+        await LoadAsync();
+        if (!dbModel.IsError) await LoadVolunteerTeamsAsync();
+    }
+
     private async Task LoadVolunteerTeamsAsync()
     {
+        if (useApi)
+        {
+            dbModel.IsBusy = true;
+            try
+            {
+                var teams = await Api.GetVolunteerTeamsAsync();
+                fields[4] = fields[4] with
+                {
+                    Options = teams.Select(team => new FieldOption(team.Id.ToString(), $"{team.Id} - {team.Name}")).ToArray()
+                };
+            }
+            catch (Exception ex)
+            {
+                dbModel.IsError = true;
+                dbModel.Message = ex.Message;
+            }
+            finally { dbModel.IsBusy = false; }
+            return;
+        }
         volunteerteamModel.Pagination.PageSize = 1000;
         await volunteerteamProvider.GetItemsAsync(volunteerteamModel);
         fields[4] = fields[4] with
@@ -154,8 +187,22 @@
 
     private XFormHelper<Entity> form = default!;
 
-    private Task OpenFormAsync(Operation operation, Entity? item = null) =>
-        XFormModal.ShowAsync(this, Modal, form, fields, operation, item, dbModel.IsBusy, LR["Gönüllü işlemi"].Value);
+    private async Task OpenFormAsync(Operation operation, Entity? item = null)
+    {
+        if (dbModel.IsBusy) return;
+        if (useApi && dbModel.HasChanges)
+        {
+            dbModel.Message = LR["ApiPending"].Value;
+            dbModel.IsError = true;
+            return;
+        }
+        await XFormModal.ShowAsync(this, Modal, form, fields, operation, item,
+            dbModel.IsBusy, LR["Gönüllü işlemi"].Value);
+        // Unlike the DB Architecture page, an API form is committed immediately.
+        // The form only stages a change after the user confirms it.
+        if (useApi && dbModel.HasChanges)
+            await Api.SetItemsAsync(dbModel);
+    }
 
     private async Task OpenImageAsync(Entity volunteer)
     {

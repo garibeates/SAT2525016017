@@ -7,17 +7,19 @@
 @using Microsoft.AspNetCore.Components.Forms
 @using Microsoft.EntityFrameworkCore
 @inject IDbContextFactory<XDbContext> Factory
+@inject AuthenticationStateProvider Authentication
+@inject Logging.LogService Log
 
-<button type="button" @onclick="() => Open(Operation.Insert)" disabled="@Model.IsBusy">Yeni</button>
+<button type="button" class="btn btn-success my-2" @onclick="() => Open(Operation.Insert)" disabled="@Model.IsBusy">@LR["Yeni"]</button>
 
 @if (Model.Message is not null)
 {
-    <p role="status">@Model.Message</p>
+    <div class="alert alert-info" role="status">@Model.Message</div>
 }
 
 @if (operation.HasValue)
 {
-    <EditForm Model="current" OnSubmit="Save">
+    <EditForm Model="current" OnSubmit="Save" class="card card-body mb-3">
         <DataAnnotationsValidator />
         <ValidationSummary />
         <p>Id: @current.Id</p>
@@ -25,20 +27,20 @@
             @EditFields(current)
         </fieldset>
         <div>
-            <button type="submit" disabled="@Model.IsBusy">@(operation == Operation.Delete ? "Sil" : "Kaydet")</button>
-            <button type="button" @onclick="Cancel" disabled="@Model.IsBusy">Vazgeç</button>
+            <button type="submit" class="btn btn-primary mt-2" disabled="@Model.IsBusy">@(operation == Operation.Delete ? LR["Sil"].Value : LR["Kaydet"].Value)</button>
+            <button type="button" class="btn btn-outline-secondary mt-2" @onclick="Cancel" disabled="@Model.IsBusy">@LR["Vazgeç"]</button>
         </div>
     </EditForm>
 }
 
-<table class="table">
+<table class="table table-striped align-middle">
     <thead>
         <tr>
             @foreach (var column in Columns)
             {
                 <th>@column.Title</th>
             }
-            <th>İşlemler</th>
+            <th>@LR["İşlemler"]</th>
         </tr>
     </thead>
     <tbody>
@@ -50,8 +52,8 @@
                     <td>@column.Text(item)</td>
                 }
                 <td>
-                    <button @onclick="() => Open(Operation.Update, item.Id)" disabled="@Model.IsBusy">Güncelle</button>
-                    <button @onclick="() => Open(Operation.Delete, item.Id)" disabled="@Model.IsBusy">Sil</button>
+                    <button class="btn btn-sm btn-outline-primary" @onclick="() => Open(Operation.Update, item.Id)" disabled="@Model.IsBusy">@LR["Güncelle"]</button>
+                    <button class="btn btn-sm btn-outline-danger" @onclick="() => Open(Operation.Delete, item.Id)" disabled="@Model.IsBusy">@LR["Sil"]</button>
                 </td>
             </tr>
         }
@@ -113,6 +115,7 @@
         Model.IsBusy = true;
         await OnStateChanged.InvokeAsync();
         Model.Message = null;
+        Cancel();
         try
         {
             await BeforeEdit.InvokeAsync();
@@ -140,17 +143,41 @@
             else
             {
                 EFQuery.CopyEditableValues(entity, current, Columns);
-                if (operation == Operation.Insert) db.Add(entity);
+                if (entity is Volunteer volunteer &&
+                    (!volunteer.VolunteerTeamId.HasValue ||
+                     !await db.VolunteerTeams.AnyAsync(team => team.Id == volunteer.VolunteerTeamId.Value)))
+                    throw new InvalidOperationException("Geçerli ekip seçin.");
+                if (operation == Operation.Insert)
+                {
+                    if (entity is IBaseEntityCreated audit)
+                    {
+                        audit.CreatedBy = (await Authentication.GetAuthenticationStateAsync()).User.Identity?.Name ?? "Yönetici";
+                        audit.CreatedDateTime = DateTime.Now;
+                    }
+                    db.Add(entity);
+                }
             }
             await db.SaveChangesAsync();
             saved = true;
+            var savedId = entity.Id;
+            var savedOperation = operation.Value;
             Cancel();
+            if (savedOperation == Operation.Insert)
+            {
+                Model.FilterValue = "";
+                Model.SortProperty = nameof(IBaseEntity.Id);
+                Model.Descending = true;
+                Model.PageNumber = 1;
+            }
+            await Log.WriteAsync("EF", $"{typeof(TItem).Name}: {savedOperation}, Id={savedId}", category: typeof(TItem).Name);
             await Read();
-            Model.Message = "Kayıt işlemi tamamlandı.";
+            Model.Message = LR["EfSaved", savedId].Value;
         }
-        catch (Exception)
+        catch (Exception ex)
         {
-            Model.Message = saved ? "Kayıt tamamlandı; liste yenilenemedi." : "Kayıt yapılamadı. Alanları ve bağlantıyı kontrol edin.";
+            Model.Message = saved ? LR["EfReloadFailed"].Value :
+                ex is DbUpdateException ? LR["EfDbError"].Value :
+                ex is InvalidOperationException ? ex.Message : LR["EfSaveError"].Value;
         }
         finally { Model.IsBusy = false; await OnStateChanged.InvokeAsync(); }
     }
